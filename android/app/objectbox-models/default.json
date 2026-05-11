@@ -1,0 +1,106 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:7380230594177874625",
+      "lastPropertyId": "9:821538125638319089",
+      "name": "ProgressEntity",
+      "properties": [
+        {
+          "id": "1:7301633428362292928",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:174355680481149564",
+          "name": "xpTotal",
+          "type": 5
+        },
+        {
+          "id": "3:6193321473518105984",
+          "name": "streakCount",
+          "type": 5
+        },
+        {
+          "id": "4:1997302722037443036",
+          "name": "lastStudyDate",
+          "type": 9
+        },
+        {
+          "id": "5:6195592814296040093",
+          "name": "level",
+          "type": 9
+        },
+        {
+          "id": "6:4108416454641076353",
+          "name": "hearts",
+          "type": 5
+        },
+        {
+          "id": "7:7985686746214719537",
+          "name": "lastHeartRegen",
+          "type": 9
+        },
+        {
+          "id": "8:2788071975607239670",
+          "name": "completedLessonsJson",
+          "type": 9
+        },
+        {
+          "id": "9:821538125638319089",
+          "name": "earnedBadgesJson",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:6673555643167360359",
+      "lastPropertyId": "5:3970369212685632289",
+      "name": "QuizAttemptEntity",
+      "properties": [
+        {
+          "id": "1:8934220905609031958",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1896222786413126680",
+          "name": "questionId",
+          "type": 9
+        },
+        {
+          "id": "3:3759864418454636625",
+          "name": "selectedIndex",
+          "type": 5
+        },
+        {
+          "id": "4:5458899357353456223",
+          "name": "isCorrect",
+          "type": 1
+        },
+        {
+          "id": "5:3970369212685632289",
+          "name": "attemptedAt",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "2:6673555643167360359",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

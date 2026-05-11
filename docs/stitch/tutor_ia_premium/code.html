@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Side Navigation (Anchored) -->
+<aside class="fixed left-0 top-0 h-full w-64 hidden md:flex flex-col p-4 bg-slate-50 dark:bg-slate-950 font-be-vietnam-pro text-sm tonal-depth">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-blue-800 dark:text-blue-300">D365 Academy</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">MB-500 Prep</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>Courses</span>
+</a>
+<!-- Active State: AI Tutor -->
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>AI Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Leaderboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-2xl text-on-primary-container">
+<p class="font-bold mb-2">Upgrade to Pro</p>
+<p class="text-xs opacity-80 mb-4">Acceso ilimitado al tutor y exámenes premium.</p>
+<button class="w-full py-2 bg-secondary-container text-on-secondary-fixed font-bold rounded-xl shadow-sm active:scale-95 transition-transform">Ver Planes</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+<!-- Top App Bar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center w-full px-6 py-3 shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 28px;">smart_toy</span>
+<div>
+<h1 class="text-xl font-extrabold text-blue-900 dark:text-blue-100 font-headline">Tutor IA</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-on-secondary-container uppercase tracking-tighter">Premium</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/15">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="text-sm font-bold text-on-surface">12</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="professional male avatar with friendly expression in business casual attire soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFv-3XrdGkhGsDgr9dKuteWeFlZaqdrPr9ZwZNM2rO1gSO_mG8S4MLKHJ6xDKNAMIR7R3RMmQVgfOXhiSSl0oSPPH8XkADvbgm_97v8I1Id5exZihO4zlo-B8IG8KvzSFVQw1YiTibX-2JrGgEOdm2Qj4mptjifCWqy7xyoesuYuz87zXxwJ8j9eFwtbjA6qLXn23bCNQUfutLhMyjaWtNtcDlqjNpMVV5EX9Y-lpIUK8_ZL1IHIclBfG3SUpjhP04YA8yOJPQ_4aS"/>
+</div>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 max-w-4xl mx-auto w-full scroll-smooth">
+<!-- Context Chip -->
+<div class="flex justify-center">
+<div class="bg-surface-container-high/50 px-4 py-2 rounded-full flex items-center gap-2 border border-primary/5">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span class="text-xs font-medium text-primary">Estudiando: Dominio 3 — Elementos AOT</span>
+</div>
+</div>
+<!-- Messages Wrapper -->
+<div class="space-y-6">
+<!-- Bot Message -->
+<div class="flex items-start gap-4 max-w-[85%] group">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container-lowest p-5 rounded-2xl rounded-tl-none shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-outline-variant/10">
+<p class="text-on-surface leading-relaxed">¡Hola! ¿En qué puedo ayudarte con los <strong>Elementos AOT</strong> hoy?</p>
+</div>
+<span class="text-[10px] text-slate-400 font-bold ml-1">AHORA MISMO</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-row-reverse items-start gap-4 max-w-[85%] ml-auto">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="space-y-2 text-right">
+<div class="bg-primary p-5 rounded-2xl rounded-tr-none shadow-lg shadow-primary/10">
+<p class="text-on-primary leading-relaxed font-medium">Explica Chain of Command</p>
+</div>
+<span class="text-[10px] text-slate-400 font-bold mr-1">VISTO</span>
+</div>
+</div>
+<!-- Bot Typing/Long Response (Simulated Content) -->
+<div class="flex items-start gap-4 max-w-[90%]">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-2xl rounded-tl-none shadow-sm border border-outline-variant/10">
+<h3 class="font-bold text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">lightbulb</span>
+                                Concepto de CoC en X++
+                            </h3>
+<p class="text-on-surface leading-relaxed mb-4">
+                                El <strong>Chain of Command (CoC)</strong> es una funcionalidad potente en D365 que permite extender la lógica de métodos públicos y protegidos sin necesidad de usar event handlers tradicionales.
+                            </p>
+<div class="bg-surface-container p-4 rounded-xl border-l-4 border-primary mb-4">
+<code class="text-xs font-mono text-primary font-bold">
+                                    [ExtensionOf(classStr(CustTable))]<br/>
+                                    final class CustTable_Extension { ... }
+                                </code>
+</div>
+<p class="text-on-surface leading-relaxed">
+                                Recuerda que siempre debes llamar a <code class="bg-surface-container-high px-1 rounded">next()</code> para mantener la cadena de ejecución íntegra.
+                            </p>
+</div>
+<!-- Suggested Questions -->
+<div class="flex flex-wrap gap-2 pt-2">
+<button class="bg-white hover:bg-blue-50 text-primary border border-primary/20 px-4 py-2 rounded-full text-xs font-bold transition-colors active:scale-95">
+                                Ejemplo X++
+                            </button>
+<button class="bg-white hover:bg-blue-50 text-primary border border-primary/20 px-4 py-2 rounded-full text-xs font-bold transition-colors active:scale-95">
+                                Diferencia CoC vs Events
+                            </button>
+<button class="bg-white hover:bg-blue-50 text-primary border border-primary/20 px-4 py-2 rounded-full text-xs font-bold transition-colors active:scale-95">
+                                ¿Cuándo no usar next()?
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Input Bar Area -->
+<footer class="p-4 md:p-6 bg-surface/80 backdrop-blur-lg border-t border-outline-variant/10">
+<div class="max-w-4xl mx-auto space-y-4">
+<!-- Premium Banner -->
+<div class="bg-gradient-to-r from-primary to-primary-container p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-md overflow-hidden relative group">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div>
+<p class="text-on-primary-container font-bold text-sm">Upgrade para consultas ilimitadas</p>
+<p class="text-on-primary-container/70 text-[10px] uppercase font-bold tracking-widest">Quedan 3 créditos gratuitos hoy</p>
+</div>
+</div>
+<button class="relative z-10 bg-white text-primary px-6 py-2 rounded-xl font-bold text-sm hover:bg-secondary-fixed transition-colors">Mejorar Ahora</button>
+</div>
+<!-- Input Bar -->
+<div class="relative flex items-center gap-2 bg-surface-container-lowest rounded-2xl p-2 shadow-xl shadow-blue-900/5 border border-outline-variant/20 focus-within:border-primary/30 transition-all">
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface text-sm font-medium placeholder:text-slate-400 px-2" placeholder="Pregúntame cualquier duda sobre MB-500..." type="text"/>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</footer>
+<!-- Bottom Navigation Mobile -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl md:hidden shadow-[0_-10px_30px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Learn</span>
+</a>
+<!-- Active Mobile -->
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200 rounded-2xl px-5 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Me</span>
+</a>
+</nav>
+</main>
+</body></html>

@@ -1,0 +1,52 @@
+[versions]
+agp              = "8.7.3"
+kotlin           = "2.0.21"
+ksp              = "2.0.21-1.0.27"
+hilt             = "2.51.1"
+compose-bom      = "2024.10.01"
+navigation       = "2.8.3"
+objectbox        = "4.0.3"
+lifecycle        = "2.8.6"
+kotlinx-serial   = "1.7.3"
+coroutines       = "1.9.0"
+core-ktx         = "1.13.1"
+activity-compose = "1.9.3"
+
+[libraries]
+# AndroidX core
+core-ktx              = { group = "androidx.core",               name = "core-ktx",              version.ref = "core-ktx" }
+lifecycle-runtime     = { group = "androidx.lifecycle",          name = "lifecycle-runtime-ktx",  version.ref = "lifecycle" }
+lifecycle-viewmodel   = { group = "androidx.lifecycle",          name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+activity-compose      = { group = "androidx.activity",           name = "activity-compose",       version.ref = "activity-compose" }
+
+# Compose BOM
+compose-bom           = { group = "androidx.compose",            name = "compose-bom",            version.ref = "compose-bom" }
+compose-ui            = { group = "androidx.compose.ui",         name = "ui" }
+compose-ui-graphics   = { group = "androidx.compose.ui",         name = "ui-graphics" }
+compose-ui-preview    = { group = "androidx.compose.ui",         name = "ui-tooling-preview" }
+compose-ui-tooling    = { group = "androidx.compose.ui",         name = "ui-tooling" }
+compose-material3     = { group = "androidx.compose.material3",  name = "material3" }
+compose-icons         = { group = "androidx.compose.material",   name = "material-icons-extended" }
+
+# Navigation
+navigation-compose    = { group = "androidx.navigation",         name = "navigation-compose",     version.ref = "navigation" }
+
+# Hilt
+hilt-android          = { group = "com.google.dagger",           name = "hilt-android",           version.ref = "hilt" }
+hilt-compiler         = { group = "com.google.dagger",           name = "hilt-android-compiler",  version.ref = "hilt" }
+hilt-navigation       = { group = "androidx.hilt",               name = "hilt-navigation-compose", version = "1.2.0" }
+
+# ObjectBox
+objectbox-android     = { group = "io.objectbox",                name = "objectbox-android",      version.ref = "objectbox" }
+objectbox-kotlin      = { group = "io.objectbox",                name = "objectbox-kotlin",       version.ref = "objectbox" }
+
+# Kotlinx
+kotlinx-serialization = { group = "org.jetbrains.kotlinx",       name = "kotlinx-serialization-json", version.ref = "kotlinx-serial" }
+kotlinx-coroutines    = { group = "org.jetbrains.kotlinx",       name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+
+[plugins]
+android-application   = { id = "com.android.application",        version.ref = "agp" }
+kotlin-android        = { id = "org.jetbrains.kotlin.android",   version.ref = "kotlin" }
+kotlin-compose        = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp                   = { id = "com.google.devtools.ksp",         version.ref = "ksp" }
+hilt                  = { id = "com.google.dagger.hilt.android",  version.ref = "hilt" }

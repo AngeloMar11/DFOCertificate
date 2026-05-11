@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D365 Cert Academy - Level Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-confetti {
+            background-image: radial-gradient(circle at 2px 2px, #fdb700 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden">
+<!-- Celebration Modal Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
+<!-- Background Blur & Confetti Pattern -->
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-xl"></div>
+<div class="absolute inset-0 opacity-20 bg-confetti" data-alt="vibrant abstract background with golden particles and confetti scattered across a deep blue canvas"></div>
+<!-- Main Modal Canvas -->
+<div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-[2.5rem] shadow-[0_40px_100px_rgba(0,78,159,0.25)] overflow-hidden flex flex-col items-center text-center p-8 md:p-16 border border-white/20">
+<!-- Radiance Glow Behind Badge -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-2/3 w-[500px] h-[500px] bg-secondary-container/30 rounded-full blur-[80px] -z-10"></div>
+<!-- Header Brand (Suppressed Nav - Focus Content) -->
+<div class="absolute top-8 left-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-headline font-extrabold text-on-surface tracking-tight text-sm uppercase">D365 Cert Academy</span>
+</div>
+<!-- Main Celebration Icon -->
+<div class="mb-8 relative group">
+<div class="absolute inset-0 bg-secondary-container blur-2xl opacity-40 group-hover:opacity-60 transition-opacity"></div>
+<div class="relative flex flex-col items-center">
+<span class="material-symbols-outlined text-[120px] text-secondary-container drop-shadow-2xl" style="font-variation-settings: 'FILL' 1;">stars</span>
+<!-- Floating Mini Stars -->
+<span class="material-symbols-outlined absolute -top-4 -right-4 text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined absolute -bottom-2 -left-8 text-secondary-fixed-dim text-4xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Headlines -->
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-primary mb-2 tracking-tighter uppercase italic">¡NIVEL SUBIDO!</h1>
+<p class="font-body text-lg md:text-2xl text-on-surface-variant font-medium mb-10">Ahora eres <span class="text-secondary font-black">Developer Jr.</span></p>
+<!-- Level Badge Detail Card -->
+<div class="w-full max-w-sm bg-surface-container-low p-6 rounded-3xl mb-12 flex items-center justify-between border border-primary/5">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="text-left">
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-0.5">Rango Actual</p>
+<h3 class="font-headline text-xl text-on-surface font-extrabold">Dev Jr.</h3>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-0.5">Poder</p>
+<div class="flex items-center gap-1 text-secondary font-black text-xl">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        1,250
+                    </div>
+</div>
+</div>
+<!-- Progress Towards Next Level -->
+<div class="w-full max-w-md mb-12">
+<div class="flex justify-between items-end mb-3">
+<p class="font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest">Siguiente Nivel: Middle Dev</p>
+<p class="font-label text-xs font-black text-primary">750 / 2500 XP</p>
+</div>
+<!-- Thick Progress Bar -->
+<div class="h-5 w-full bg-surface-container-highest rounded-full overflow-hidden shadow-inner p-1">
+<div class="h-full w-[30%] bg-gradient-to-r from-primary to-tertiary rounded-full shadow-[0_0_12px_rgba(0,78,159,0.4)]"></div>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="group relative w-full max-w-sm py-5 bg-primary text-white font-headline text-xl font-extrabold rounded-2xl shadow-xl shadow-primary/30 active:scale-95 transition-all duration-150 overflow-hidden">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative flex items-center justify-center gap-3">
+                    CONTINUAR
+                    <span class="material-symbols-outlined text-2xl">arrow_forward</span>
+</div>
+<!-- Tactical Offset Shadow Effect -->
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-black/20"></div>
+</button>
+<!-- Small Achievement Micro-Copy -->
+<p class="mt-8 font-label text-[10px] text-on-surface-variant/60 uppercase tracking-tighter">Desbloqueaste +2 nuevos cursos de arquitectura</p>
+</div>
+</div>
+<!-- Background Content (Simulated Dashboard - Blurred) -->
+<div class="fixed inset-0 grid grid-cols-[260px_1fr] h-screen opacity-50 select-none pointer-events-none">
+<!-- SideNav Mockup -->
+<aside class="bg-slate-50 p-6 flex flex-col gap-4 border-r border-slate-200">
+<div class="h-12 w-full bg-slate-200 rounded-xl mb-8"></div>
+<div class="h-10 w-full bg-slate-200 rounded-lg"></div>
+<div class="h-10 w-full bg-slate-200 rounded-lg"></div>
+<div class="h-10 w-full bg-slate-200 rounded-lg"></div>
+<div class="mt-auto h-20 w-full bg-slate-200 rounded-2xl"></div>
+</aside>
+<!-- Dashboard Content Mockup -->
+<main class="p-12 space-y-8">
+<div class="flex justify-between">
+<div class="h-10 w-64 bg-slate-200 rounded-lg"></div>
+<div class="flex gap-4">
+<div class="h-10 w-10 bg-slate-200 rounded-full"></div>
+<div class="h-10 w-10 bg-slate-200 rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-8">
+<div class="h-64 bg-slate-200 rounded-3xl"></div>
+<div class="h-64 bg-slate-200 rounded-3xl"></div>
+<div class="h-64 bg-slate-200 rounded-3xl"></div>
+</div>
+<div class="h-96 w-full bg-slate-200 rounded-3xl"></div>
+</main>
+</div>
+</body></html>

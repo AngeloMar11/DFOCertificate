@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D365 Cert Academy Admin</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full p-4 h-screen w-64 hidden md:flex flex-col border-r-0 bg-slate-50 dark:bg-slate-950 transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-3 px-2 mb-10">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-300">D365 Academy</h1>
+<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">MB-500 Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-be-vietnam-pro text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-be-vietnam-pro text-sm">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="font-be-vietnam-pro text-sm">Contenido</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-be-vietnam-pro text-sm">Métricas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-be-vietnam-pro text-sm">Pagos</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<div class="bg-surface-container-high rounded-2xl p-4 mb-4">
+<p class="text-xs font-bold text-primary mb-2">Soporte Admin</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">¿Necesitas ayuda con la gestión de licencias?</p>
+<button class="mt-3 w-full py-2 bg-primary text-on-primary text-xs font-bold rounded-lg scale-95 hover:scale-100 transition-transform">Contactar IT</button>
+</div>
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a male executive in a blue suit with a confident smile against an office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBfBjjKq70hotX63lNSdMBqENiRLxIC40DCZ78ZXCirSU9SHsrTqgkaqfLfuCVfPA8Nx9Zd9whbe2L2d6PfXnqznQ79wm7zsWwpRmQzfp0Vm_bW6TIiSlj7JQvc__UcJS4oYfei7HMHlc-KN2MXOFnAtnF6_5gkEilxgHfWlQDvfN5ohqAd0lEIbXj_smCC2i4sD5Llhe4tAN4IJg-8CnyJTE4o5mRKh0KFEO8gdO0uyEi5P3ph9suqyC4TLlGFBhiEHniJdLzuZrK"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Admin User</p>
+<p class="text-xs text-slate-500 truncate">admin@d365academy.com</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen bg-surface">
+<!-- Top Navigation (Mobile/Web Desktop Hybrid) -->
+<header class="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-sm shadow-blue-900/5 px-6 py-3 flex justify-between items-center w-full">
+<div>
+<h2 class="text-xl font-extrabold text-blue-900 dark:text-blue-100 font-plus-jakarta-sans">Panel de Control</h2>
+<p class="text-xs text-on-surface-variant font-medium">Resumen general de la academia</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-2">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 p-0 w-48" placeholder="Buscar usuarios..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-600">stars</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-600">local_fire_department</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-600">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
+<!-- KPI Cards: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-blue-50 text-primary rounded-xl material-symbols-outlined">group</span>
+<span class="text-xs font-bold text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +14%
+                            </span>
+</div>
+<p class="text-sm font-semibold text-on-surface-variant mb-1">Total Usuarios</p>
+<h3 class="text-3xl font-extrabold text-on-surface">850</h3>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-secondary-container/20 text-secondary rounded-xl material-symbols-outlined">payments</span>
+<span class="text-xs font-bold text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +8%
+                            </span>
+</div>
+<p class="text-sm font-semibold text-on-surface-variant mb-1">MRR</p>
+<h3 class="text-3xl font-extrabold text-on-surface">$4.2k</h3>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<div class="flex items-center justify-between mb-4">
+<span class="p-3 bg-tertiary-container/10 text-tertiary rounded-xl material-symbols-outlined">ads_click</span>
+<span class="text-xs font-bold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_down</span> -2%
+                            </span>
+</div>
+<p class="text-sm font-semibold text-on-surface-variant mb-1">Conversión</p>
+<h3 class="text-3xl font-extrabold text-on-surface">12%</h3>
+</div>
+</div>
+</div>
+<!-- Main Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Line Chart Mockup: Nuevos Usuarios -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-[1.5rem] p-8">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h4 class="text-lg font-bold text-on-surface">Nuevos Usuarios</h4>
+<p class="text-sm text-on-surface-variant">Crecimiento mensual acumulado</p>
+</div>
+<div class="flex bg-surface-container-highest rounded-full p-1">
+<button class="px-4 py-1.5 text-xs font-bold bg-white text-primary rounded-full shadow-sm">Semana</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant">Mes</button>
+</div>
+</div>
+<!-- Visual Representation of a Line Chart -->
+<div class="relative h-64 w-full flex items-end justify-between gap-1 group">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/20 w-full h-px"></div>
+<div class="border-t border-outline-variant/20 w-full h-px"></div>
+<div class="border-t border-outline-variant/20 w-full h-px"></div>
+<div class="border-t border-outline-variant/20 w-full h-px"></div>
+<div class="border-t border-outline-variant/20 w-full h-px"></div>
+</div>
+<!-- Chart Lines (Simulated with Gradient and SVGs) -->
+<div class="absolute bottom-0 left-0 w-full h-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none">
+<path d="M0 200 Q 50 180, 100 150 T 200 120 T 300 180 T 400 90 T 500 130 T 600 50 T 700 80" fill="none" stroke="#004e9f" stroke-linecap="round" stroke-width="4"></path>
+<path d="M0 200 Q 50 180, 100 150 T 200 120 T 300 180 T 400 90 T 500 130 T 600 50 T 700 80 V 256 H 0 Z" fill="url(#gradient-primary)" opacity="0.1"></path>
+<defs>
+<lineargradient id="gradient-primary" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#004e9f"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 w-full flex justify-between text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart Mockup: Lecciones por Dominio -->
+<div class="lg:col-span-4 bg-surface-container-highest rounded-[1.5rem] p-8">
+<h4 class="text-lg font-bold text-on-surface mb-1">Lecciones por Dominio</h4>
+<p class="text-sm text-on-surface-variant mb-8">Participación por categoría</p>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+<span>Core Dev</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+<span>Security</span>
+<span class="text-secondary">62%</span>
+</div>
+<div class="h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 62%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+<span>Integration</span>
+<span class="text-tertiary">45%</span>
+</div>
+<div class="h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+<span>Data Mgmt</span>
+<span class="text-primary-fixed-dim">92%</span>
+</div>
+<div class="h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Users Table -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] overflow-hidden">
+<div class="px-8 py-6 flex justify-between items-center border-b border-outline-variant/10">
+<h4 class="text-lg font-bold text-on-surface">Usuarios Recientes</h4>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        Ver todos <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">
+<th class="px-8 py-4">Usuario</th>
+<th class="px-8 py-4">Suscripción</th>
+<th class="px-8 py-4">Progreso MB-500</th>
+<th class="px-8 py-4">Estado</th>
+<th class="px-8 py-4 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Close up portrait of a smiling woman with glasses in a modern coworking space with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-DLnZL5D9JoaLlBzQulPScJiVYOWptrsE-ggFSefaoMrTb3DGPvPr2UKuwtqOD3w3w-zWM-bmmY5AzrOOP9BUUvAE_2EMDt1V4mBAMxQiVX2nvPdpKNoBkbI8Lbv0Nvct29g1GEMO2BsOhWKb4qttAZBXNxk3uW8g-e7Z7Ma_enGBgeAQjFFuC4_8BPEhGtC6AKTwiRideo05gjz0py4Kv7GMGe9Nc1bgjNik1eRD8dTNWOONnyWAuW37t5QdgFbU8fVPQ5dTyRze"/>
+<div>
+<p class="text-sm font-bold">Elena Rodriguez</p>
+<p class="text-[11px] text-on-surface-variant">elena.r@dev.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full uppercase">Premium</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full max-w-[100px]">
+<div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-xs font-bold">78%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-1.5 text-xs text-tertiary font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Activo
+                                    </span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 hover:bg-surface-container text-outline hover:text-primary rounded-xl transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of a creative professional male with a neat beard in a minimalist studio setting with soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMInwDejgNuzish0MtVInhzc-x1W9zyleR-rgJHD4GZLJDAz0tdN5qkA-9hbw9fEJdpESdR7w0vHRhjivSuvkKWHnCV8MpMFmhBqTg-TIhdv9hGPukmUSC5coXBzrNeDgiRy4q6eQ0zwmvYCgw6TPj0m3Sp6hRWf7bXSTm1kwZa0FZkcUorce6R0I26ub8orHju0FF1RlCm5Ehkn2-nVXr9stKb6zFX28pdLxZYGZe_mq847lPNkLEdCJ6WcDyyHTZzNBVVVbd-Jpf"/>
+<div>
+<p class="text-sm font-bold">Marco Valenzuela</p>
+<p class="text-[11px] text-on-surface-variant">m.val@enterprise.net</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary text-[10px] font-black rounded-full uppercase">Básico</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full max-w-[100px]">
+<div class="h-full bg-secondary-container rounded-full" style="width: 32%"></div>
+</div>
+<span class="text-xs font-bold">32%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Inactivo
+                                    </span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 hover:bg-surface-container text-outline hover:text-primary rounded-xl transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Corporate headshot of an Asian woman smiling in a bright high-rise office with urban skyline visible in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI1NbWKCyhPPisFSlfBo8OBEFB4ZVbEBvAY7-9gBDpzdyAf6DVDTq7uG5ivNjz1FyJDg9eG82rNDmBYnGTJ2IZVmIy_-wYS2XMpBwknJev-wFsRNZr1Y8vY9ZWcN9Uq4YNs-IPYhAfwJqTPXKFnJrhJudWUyBH_7pF2Xxq61g7O0ctjoC6Qrd6pt_X9FVIPG9GktR13k3oDi73pOqfmhglBMLEBoLR0kvqRX4zWCR6GnOiNDHYHndgLykYzjj7k_3oAEt-AroXuu1y"/>
+<div>
+<p class="text-sm font-bold">Sara Kim</p>
+<p class="text-[11px] text-on-surface-variant">sara.k@msft-partner.org</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full uppercase">Premium</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full max-w-[100px]">
+<div class="h-full bg-primary rounded-full" style="width: 55%"></div>
+</div>
+<span class="text-xs font-bold">55%</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-1.5 text-xs text-tertiary font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Activo
+                                    </span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 hover:bg-surface-container text-outline hover:text-primary rounded-xl transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl md:hidden shadow-[0_-10px_30px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200 rounded-2xl px-5 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold">Me</span>
+</a>
+</nav>
+</body></html>

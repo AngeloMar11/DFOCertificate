@@ -1,0 +1,3784 @@
+Questions & Answers PDF
+P-1
+http://www.justcerts.com
+Microsoft
+MB-500 Exam
+Microsoft Dynamics 365: Finance and Operations Apps
+Developer
+Questions & Answers
+(Retail Version – Full Questions Set)
+Questions & Answers PDF
+P-2
+http://www.justcerts.com
+Product Questions: 179
+Version: 12.0
+Topic 1, First Up Consultants
+This is a case study. Case studies are not timed separately. You can use as much exam time as you
+would like to complete each case. However, there may be additional case studies and sections on
+this exam. You must manage your time to ensure that you are able to complete all questions included
+on this exam in the time provided.
+To answer the questions included in a case study, you will need to reference information that is
+provided in the case study. Case studios might contain exhibits and other resources that provide
+more information about the scenario that is described in the case study. Each question is
+independent of the other questions in this case study.
+At the end of this case study, a review screen will appear. This screen allows you to review your
+answers and to make changes before you move to the next section of the exam. After you begin a
+new section, you cannot return to this section.
+To start the case study
+To display the first question in this case study, click the Next button. Use the buttons m the left pane
+to explore the content of the case study before you answer the questions. Clicking these buttons
+displays information such as business requirements, existing environment, and problem statements.
+When you are ready to answer a question, click the Question button to return to the question.
+Background
+First Up Consultants provides Commercial Cleaning services to its clients. The company purchases all
+its cleaning supplies from Best For You Organics Company.
+First Up Consultants is using a cloud-based Dynamics 365 Finance instance. The system has a
+foundation table named CashDisc that contains one cash discount record for each cash discount type.
+Best For You Organics Company invoices First Up Consultants and allows cash discounts based on
+how fast an invoice is paid. First Up Consultants is entitled to a two percent discount from Best for
+You Organics for any invoice that is paid within 10 days and has a minimum invoice amount of
+$2,500.
+Business requirements
+All new and extended objects must be located in an existing model named FinanceExt. The creation
+of new models is not permitted.
+Best For You Organics Company requires that First Up Consultants apply specific minimum invoice
+amounts to each cash discount record. A cash discount may only be applied when the minimum
+invoice amount requirement has been met. The new field must be added to the CashDisc form grid
+with the allowable visible number of characters set to 10.
+First Up Consultants must retrieve the required Cash Discount methods and corresponding minimum
+invoice amounts directly from Best For You Organics Company's enterprise resource planning (ERP)
+system.
+The Chief Financial Officer (CFO) requires the following reports:
+A report that shows all outstanding invoices, their cash discount types including the new minimum
+Questions & Answers PDF
+P-3
+http://www.justcerts.com
+threshold applicable, and the amount of the discount. The report must only be accessed by users
+who are members of the Accounts Payable Manager role.
+You must create a Microsoft Excel workbook that lists unpaid invoices to Best For You Organics
+Company that have a due date earlier than 5/1/2019 and an Invoice Amount between $20,000 and
+$100,000.
+Cash discounts for unpaid invoices must be updated with the new minimum invoice amounts.
+Technical requirements
+Vendor Invoices Past Due form
+You must be able to filter the grid on the Vendor Invoices Past Due form. By default, you must filter
+the form based on the Due Date, Invoice Amount, and Vendor columns. Users must be able to apply
+reusable user-specific filters to a page using multiple fields.
+CashDisc form
+You must extend the CashDisc form to add a new field named MinimumlnvoiceAmount to the form.
+You must add a new Extended Data Type to the extension model for the new field. The new field
+must be added above the discount method field. The field must display 10 characters.
+The accounts payable manager and the accounts payable clerk have Delete access to the form. You
+must alter permissions to limit accounts payable clerks to have only View access to the form.
+Cash Discount Records report
+You must create a report that shows a list of CashDisc records. You must include the
+MinimumlnvoiceAmount field and filtered data by using the CashDisc.DiscMethod field. Applicable
+security objects must be created in the existing "FinanceExt" model and configured so the report is
+accessible by those users mapped to the accounts payable role.
+Batch jobs
+You must create a batch job that runs on the last day of each month to update the current unpaid
+invoices with changes in the minimum invoice amount. The job must meet the following
+requirements:
+• Accept the following parameters: Vendor, DueDate.
+• Be callable by an Action menu item.
+• Allow users to specify vendors to include in the job.
+You must create a batch job to identify modified CashDisk MinimumInvoiceAmount values and apply
+these to open Purchase Lines.
+Question: 1
+HOTSPOT
+You need to configure security for the CashDisc form.
+What changes should you make? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-4
+http://www.justcerts.com
+Answer:
+Explanation:
+Question: 2
+You have an enumeration named truckStatus that has the following statuses:
+Empty
+Loaded
+Completed
+You have the following code:
+Questions & Answers PDF
+P-5
+http://www.justcerts.com
+You need to add the following statuses to the enumeration: Quarantine, InTransit
+What should you do?
+A. Add a new case statement in the model of the existing code,
+B. Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using the enumeration value.
+C. Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using the integer value of the enumeration.
+D. Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using a range comparison for your new values.
+Answer: B
+Explanation:
+Question: 3
+You need to update the CashDisc report to meet the requirements.
+What should you do?
+A. Customize the existing CashDisc report in the overlayering model and add the new field to the
+design.
+B. Extend the existing CashDisc report in the extension model and add the new field to the design.
+C. Duplicate the existing CashDisc report in the extension model and add the new field to the design.
+D. Delete the existing CashDisc report in the extension model and create a new report.
+Answer: C
+Explanation:
+Question: 4
+You need to configure models for the project.
+What are two possible ways to achieve the goal? Each correct answer presents a complete solution.
+Questions & Answers PDF
+P-6
+http://www.justcerts.com
+NOTE: Each correct selection is worth one point.
+A. Overlay the existing FinanceExt model and populate the solution definition.
+B. Modify the DefaultModelForNewProject setting in the DefaultConfig.xml file and name the model
+FinanceExt.
+C. Create a new model that extends the existing FinanceExt model.
+D. Extend the existing FinanceExt model and populate the project model definition.
+Answer: BD
+Explanation:
+https://www.google.com/amp/s/robscode.onl/d365-set-default-model-for-new-projects/amp/
+Question: 5
+HOTSPOT
+You need to modify the CashDisc form to meet the requirements.
+Which objects should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-7
+http://www.justcerts.com
+Scenario: CashDisc form
+You must extend the CashDisc form to add a new field named MinimumInvoiceAmount to the form.
+You must add a new Extended Data Type to the extension model for the new field. The new field
+must be added above the discount method field. The field must display 10 characters.
+Box 1: extension
+To add a new field to an existing table, you must first create a table extension.
+Box 2: field
+Box 3: field group
+Box 4: data source
+Often, the information that is stored in existing tables doesn't satisfy customer requirements.
+Therefore, additional tables must be created, and data from those tables must be shown on pages.
+You can add new data sources to existing forms through extension. Follow these steps.
+In the extension model, create a form extension for the selected form.
+Right-click the form extension, and then select New Data Source.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/add-datasource
+Question: 6
+You need to configure filtering for the Vendor Past Due Invoices form.
+Questions & Answers PDF
+P-8
+http://www.justcerts.com
+Which two filtering types can you use? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. QuickFilter
+B. Advanced Filter
+C. Grid Column Filtering
+D. Filter pane
+Answer: BD
+Explanation:
+Question: 7
+You need to modify the environment to meet User1’s requirements.
+What should you do?
+A. Create an extension of CashDisc in a new project and add the field to the extended table,
+B. Create a new table named CashDiscExtension in the project.
+C. Use Open Designer to add the field to the table.
+D. Create an overlayer of CashDisc in a new project and add the field.
+Answer: A
+Explanation:
+Scenario: A sales manager suspects a data-related issue in the vendor exclusion list. User1 must
+identify the user who created the referenced exclusion records.
+Question: 8
+DRAG DROP
+You need to create the outstanding invoice report for the CFO.
+Which attributes should you use? To answer, drag the appropriate attributes to the requirements.
+Each attribute answer may be used once, more than once, or not at all. You may need to drag the
+split between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-9
+http://www.justcerts.com
+Answer:
+Explanation:
+Scenario: The Chief Financial Officer (CFO) requires the following reports:
+A report that shows all outstanding invoices, their cash discount types including the new minimum
+threshold applicable, and the amount of the discount. The report must only be accessed by users
+who are members of the Accounts Payable Manager role.
+Box 1: DataContractAttribute
+DataContractAttribute – This attribute is applied to an X++ class and specifies that the class can be
+used as a data contract (that it should be serialized).
+Box 2: DataMemberAttribute
+DataMemberAttribute – This attribute is applied to a parm (parameter) method on an X++ data
+contract class and specifies that the data member should be serialized.
+Box 3: SRSReportParameterAttribute
+You set the SRSReportParameterAttribute attribute to the data contract you created for the RDP
+class.
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/appuser-itpro/how-to-use-a-report-data-
+provider-class-in-a-report
+Topic 2, World Wide Importers
+This is a case study Case studies are not timed separately. You can use as much exam time as you
+Questions & Answers PDF
+P-10
+http://www.justcerts.com
+would like to complete each case. However, there may be additional case studies and sections on
+this exam. You must manage your time to ensure that you are able to complete all questions included
+on this exam in the time provided.
+To answer the questions included in a case study, you will need to reference information that is
+provided in the case study. Case studies might contain exhibits and other resources that provide
+more information about the scenario that is described in the case study. Each question is
+independent of the other questions in this case study.
+At the end of this case study, a review screen will appear. This screen allows you to review your
+answers and to make changes before you move to the next section of the exam. After you begin a
+new section, you cannot return to this section.
+To start the case study
+To display the first question in this case study, click the Next button. Use the buttons in the left pane
+to explore the content of the case study before you answer the questions. Clicking these buttons
+displays information such as business requirements, existing environment and problem statements.
+When you are ready to answer a question, click the Question button to return to the question.
+Background
+Wide World Importers sell office supplies, furniture, and fittings to their customers across the United
+States. The company has the following locations:
+• a retail store in Seattle
+• a warehouse in Seattle
+• a customer support and call center in Atlanta
+• a team of field workers that provide furniture installation services at customer sites
+Wide World Importers plans to implement Dynamics 365 Finance and Microsoft Azure cloud
+platform features.
+Current environment
+Requirements
+Customers may place orders by email, phone, or by using the company's website. The company
+authorizes and processes credit card transactions by using a web-based application. Customer,
+inventory, supplier, and other master and transactional data is stored in a legacy database.
+The company collects feedback from customers by phone or a form on the company's website and
+maintains the data in a Microsoft Excel workbook.
+Wide World Importers runs on-premises applications to manage payroll and workers compensation.
+The company has a set of Microsoft Power Bl dashboards that present data from a reporting
+database.
+The company creates a Lifecycle Services (LCS) implementation project and completes Dynamics 365
+Finance onboarding.
+The company maintains production, quality assurance (QA). development, user acceptance testing
+(UAT), and build environments.
+General
+•
+You must configure a cloud-based Dynamics 365 Finance development environment and enable
+code extensions that support updates.
+• You must configure version control and a Build environment.
+• You must migrate all legacy data to the new system.
+• You must implement best practices for X++ coding, the data model, caching, and security.
+•
+All new code must be unit tested in a development environment and then validated by the QA
+team before code is added to source control.
+Business processes
+Questions & Answers PDF
+P-11
+http://www.justcerts.com
+• You must configure vendor trade agreements.
+• Products must be shipped directly from suppliers to customers depending on customer location to
+save indirect costs.
+• You must collect customer feedback on products shipped directly from vendors.
+• You must deploy code to a UAT environment for testing before deploying code to production.
+• You must validate all entries for the purchase order creation form.
+• You must develop a web portal that allows customers to browse products, place orders, and check
+order status. Product data for the web portal must be integrated as periodic batches.
+Business systems
+•
+You must install and configure a third-party solution for credit card processing within Dynamics
+365 Finance. The third-party company will provide a deployable package.
+•
+The workers compensation application must be able to call an API to update worker
+compensation details
+in Dynamics 365 Finance.
+• You must develop a process to import payroll journals into the system.
+• You must configure the warehouse mobile device portal for warehouse operations.
+•
+You must install a third-party solution to support web portal integration. The solution is supplied
+as a source code model file.
+Vendor exclusion list
+You must develop a new solution to maintain a Vendor exclusion list for each customer and item
+combination. The solution must meet the following requirements:
+•
+Isolate all new vendor exclusion codes as a new assembly by creating a table named Vend
+Exclusions.
+•
+Create an index for the table named Primaryldx that uses the following fields: CustAccount,
+Itemld, VendAccount.
+•
+Ensure that users can open the Vendor Exclusion list report from the customer master form. The
+list must display the customer account Item ID, and Vendor account fields.
+• Implement the Excel integration for the Vendor Exclusion List form.
+•
+Provide functionality to periodically export the Vendor exclusion list to prepare reports by using
+standard reporting capabilities of Dynamics 365 Unified Operations.
+•
+Develop necessary security permissions to view and maintain the new Vendor exclusion list
+functionality and reporting. Users with maintain rights will be able create, update, and delete the
+exclusion list. Permissions must be assigned to security roles to match company security model.
+• Maintain referential integrity with other tables.
+•
+Users must be presented with a warning message before a direct delivery purchase order is
+created for a vendor in exclusion list.
+• Sales managers must be alerted when a new exclusion record is added to the system.
+Security
+• You must implement the record level audit feature to identify the users who created the record.
+• Grant specific users rights to maintain the vendor exclusion list by using Excel.
+•
+You must implement validation to check whether a proposed direct delivery purchase order
+vendor is on the exclusion list for the customer and product combination.
+Issues
+User1 is not able to access many features in the system. You must provide User1 administrator rights.
+A sales manager suspects a data-related issue in the vendor exclusion list. User1 must identify the
+user who created the referenced exclusion records.
+Questions & Answers PDF
+P-12
+http://www.justcerts.com
+Developed joins the company and does not have access to a development environment or source
+control.
+User2 reports performance issues when they generate direct delivery purchase orders after current
+updates are applied.
+User2 reports that they cannot access new functionality and reports.
+Question: 9
+You need to meet the requirements for the purchase order creation form.
+What are two possible ways to achieve this goal? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. Create a class and add a form data source event handler method to the class.
+B. In Application Explorer, create a table extension and implement validation.
+C. Implement Chain of Command (CoC) and method wrapping by creating a form extension class.
+D. In Application Explorer, create a form extension and implement validation.
+Answer: CD
+Explanation:
+Scenario:
+Users must be presented with a warning message before a direct delivery purchase order is created
+for a vendor in exclusion list.
+You must implement validation to check whether a proposed direct delivery purchase order vendor is
+on the exclusion list for the customer and product combination.
+Question: 10
+You need to implement the migration requirements.
+Which two options can you use? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. a data entity and a Data management import job
+B. a data entity and Entity store
+C. a data entity and bring your own database (BYOD)
+D. a public data entity and the Excel add-in
+Answer: BD
+Explanation:
+Scenario: Implement the Excel integration for the Vendor Exclusion List form.
+B: By opening entity data in Excel, you can quickly and easily view and edit the data by using the
+Excel add-in.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/use-excel-
+add-in
+Questions & Answers PDF
+P-13
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/power-bi-
+integration
+Question: 11
+HOTSPOT
+You need to create the new table for the vendor exclusion list.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Scenario: You must develop a new solution to maintain a Vendor exclusion list for each customer and
+item combination. The solution must meet the following requirements:
+Isolate all new vendor exclusion codes as a new assembly by creating a table named VendExclusions.
+Create an index for the table named PrimaryIdx that uses the following fields: CustAccount, ItemId,
+VendAccount.
+Ensure that users can open the Vendor Exclusion list report from the customer master form. The list
+must display the customer account, Item ID, and Vendor account fields.
+Maintain referential integrity with other tables.
+Questions & Answers PDF
+P-14
+http://www.justcerts.com
+Box 1: a table extension for Vendors and relation for the Vendor exclusions
+Box 2: RelationShip Type
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-
+composite-data-entities
+Question: 12
+You need to apply a form pattern to the Vendor exclusion list. Which pattern should you use?
+A. List Page
+B. Simple List
+C. List View
+D. Workspace
+Answer: B
+Explanation:
+A list page presents a set of data on a user interface that is optimized so that you can browse records,
+find the right record, and then take an action upon that record. The list page lets the user search,
+filter, and sort the data. FactBoxes on the right side of the grid show related data for the active
+record. Actions that are relevant to the record are located on the ActionPane at the top of the page.
+Scenario: You must develop a new solution to maintain a Vendor exclusion list for each customer and
+item combination. The solution must meet the following requirements:
+Isolate all new vendor exclusion codes as a new assembly by creating a table named VendExclusions.
+Create an index for the table named PrimaryIdx that uses the following fields: CustAccount, ItemId,
+VendAccount.
+Ensure that users can open the Vendor Exclusion list report from the customer master form. The list
+must display the customer account, Item ID, and Vendor account fields.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/list-page-
+form-pattern
+Question: 13
+HOTSPOT
+You need to implement the reporting requirements for the Vendor exclusion list.
+Which options you should use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-15
+http://www.justcerts.com
+Answer:
+Explanation:
+SQL Server Reporting Services
+Controller class
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/create-nextgen-
+reporting-solutions
+Question: 14
+DRAG DROP
+You need to deploy the web portal integration solution.
+Which four actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Questions & Answers PDF
+P-16
+http://www.justcerts.com
+Answer:
+Explanation:
+Scenario: You must install and configure a third-party solution for credit card processing within
+Dynamics 365 Finance. The third-party company will provide a deployable package.
+You must develop a web portal that allows customers to browse products, place orders, and check
+Questions & Answers PDF
+P-17
+http://www.justcerts.com
+order status. Product data for the web portal must be integrated as periodic batches.
+You must configure the warehouse mobile device portal for warehouse operations.
+You must install a third-party solution to support web portal integration. The solution is supplied as a
+source code model file.
+Step 1: Add the package to source control and check in the changes.
+Deployable packages from third parties can be manually installed on a development VM, and the
+installed artifacts can then be added to source control.
+Step 2: Import the model into a Development environment.
+Install a model in a development environment
+Step 3: Synchronize the models in the Developer environment by using Get latest feature
+Because the models and runtime packages are in source control, other developers who use other
+development environments can just synchronize the models and packages to their workspace by
+using the Get latest feature of source control.
+Step 4: Build and create a deployment package
+The build process will include this runtime package in the final deployable package. This allows
+customers to take the deployable package from the build and have one package to deploy to their
+environments. The one package includes both custom solutions and all the third party solutions.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/manage-runtime-
+packages
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/manage-runtime-
+packages#deploying-third-party-code
+Question: 15
+DRAG DROP
+You need to develop, test, and deploy the Vendor Exclusion list solution.
+What should you create? To answer, drag the appropriate objects to the correct actions. Each
+element may be used once, more than once, or not at all. You may need to drag the split bar
+between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-18
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: package
+An AOT package is a deployment and compilation unit of one or more models that can be applied to
+an environment. It includes model metadata, binaries, reports and other associated resources. One
+or more AOT packages can be packaged into a deployable package, which is the vehicle used for
+deployment of code (and customizations) on demo, sandbox, and production environments.
+Box 2: New model
+Model - You configure your model to refer to two other models. This enables your model to
+reference metadata and code elements that are in other packages.
+Box 3: project
+Questions & Answers PDF
+P-19
+http://www.justcerts.com
+Project - You create a project and then associate your project to your new model. You add elements
+to your project, which are also added to your model. Specifically, you add an extended data type
+(EDT). You also add a table that you populate with fields and a method.
+Box 4: deployable package
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/create-data-
+model-elements
+Question: 16
+HOTSPOT
+You need to implement the integration for the Vendor Exclusion List form.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-20
+http://www.justcerts.com
+Box 1: Table extension
+Isolate all new vendor exclusion codes as a new assembly by creating a table named VendExclusions.
+Implement the Excel integration for the Vendor Exclusion List form.
+The table extension object allows you to add additional fields or to change some properties on a
+table provided by the Dynamics 365 Business Central service. In this way, you can add data to the
+same table and treat it as a single table.
+Box 2: Unique key
+Create an index for the table named PrimaryIdx that uses the following fields: CustAccount, ItemId,
+VendAccount.
+Box 3: Build and synchronize the database.
+A project property lets you specify that the synchronize operation for the database should be
+performed every time that you build the project. This can be useful when you’re making changes to
+the table structure for an application. Each time that you build, you will know that the database is
+synchronized with the tables as they are defined in the project.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-
+table-ext-object
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/build-
+operations#synchronizing-the-database-at-each-build
+Questions & Answers PDF
+P-21
+http://www.justcerts.com
+Question: 17
+HOTSPOT
+The system includes the following code: (Line numbers are included for reference only.)
+You need to apply changes to address User2’s issues.
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-22
+http://www.justcerts.com
+Answer:
+Explanation:
+Yes, No, Yes, Yes.
+https://community.dynamics.com/ax/b/nevoitechax/posts/what-is-recid-in-microsoft-dynamics-ax-
+365fo
+Question: 18
+DRAG DROP
+You need to implement the company’s integration requirements.
+Which integration strategies should you use? To answer, drag the appropriate integration strategies
+to the correct requirements. Each integration strategy may be used once, more than once, or not at
+all. You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-23
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: asynchronous
+An asynchronous pattern is a non-blocking pattern, where the caller submits the request and then
+continues without waiting for a response.
+Box 2: Synchronous
+A synchronous pattern is a blocking request and response pattern, where the caller is blocked until
+the callee has finished running and gives a response.
+Box 3: Synchronous
+Box 4: asynchronous
+Batch data is asynchronous.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview#synchronous-vs-asynchronous-integration-patterns
+Question: 19
+Questions & Answers PDF
+P-24
+http://www.justcerts.com
+You need to investigate the Vendor exclusion list issue.
+What should you do?
+A. Navigate to the General tab, select Record Info, and then select Show all fields.
+B. Navigate to the Options tab, select Record Info, and then select Show all fields.
+C. Navigate to the Options tab and select Database log.
+D. Navigate to the Page options tab, select Record Info, and then select Show all fields.
+Answer: B
+Explanation:
+Question: 20
+You need to implement the payroll application data process.
+Which two objects should you create? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. a data contract class that uses the DataContractAttribute attribute
+B. a service class that has a public method which accepts a single parameter for a contract
+C. a class that extends SysOperationServiceBase
+D. an UIBuilder class that extends SysOperationAutomaticUIBuilder
+Answer: AC
+Explanation:
+Scenario: You must develop a process to import payroll journals into the system.
+A: Data Contract: Data contract class is the model class defining attributes needed for batch
+operations. These attributes are provided by the user, in a dialog. DataContractAttribute attribute is
+needed for the class and the properties methods requires DataMemberAttribute attribute.
+C: Service: Service class extends from the SysOperationServiceBase class and contains the business
+logic for the batch operation. Developers often tend to add the business logic in controller classes,
+which violates the Single responsibility principle.
+Incorrect Answers:
+D: UI Builder: UI Builder class extends from SysOperationAutomaticUIBuilder class and is used for
+adding custom behavior to dialog / dialog fields dynamically constructed by the SysOperation
+framework.
+Reference:
+http://daxingwitheshant.blogspot.com/2018/06/sysoperation-framework.html
+Question: 21
+Questions & Answers PDF
+P-25
+http://www.justcerts.com
+You need to configure security for the Vendor Exclusion List report.
+What are two possible ways to achieve this goal? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. Create a new privilege, add a reference to an output menu item, and then add the new privilege
+to a role.
+B. Create a new security policy and add an output menu item. Add the new security policy to duty
+extension
+and then to a role extension.
+C. Create a new privilege extension and add an output menu item. Add the privilege to a duty
+extension and
+then to a role extension.
+D. Create a new privilege and assign it to an output menu item. Add the new privilege to a duty
+extension and
+then add the duty extension to a role.
+Answer: AD
+Explanation:
+Scenario: Develop necessary security permissions to view and maintain the new Vendor exclusion list
+functionality and reporting. Users with maintain rights will be able create, update, and delete the
+exclusion list. Permissions must be assigned to security roles to match company security model.
+The privileges are simply a way to grant permissions to an entry point, which can be services, to a
+duty, role, or even directly to a user. Typically, we only add entry points to a privilege, such as menu
+items.
+D: You can extend a Security Role or a Security Duty to add new duties/privileges to these elements.
+Reference:
+https://www.oreilly.com/library/view/extending-microsoft-dynamics/9781786467133/40a348f3-
+0f4c-4d47-a566-59f3a2e6afa0.xhtml
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-
+overlayering-extensions#security-role-and-duty-extensions
+Topic 3, Munson's Pickles and Preserves Farm
+Background
+Munson's Pickles and Preserves Farm produces and sells jarred food goods. The organization has
+several production and warehouse locations across the United States. Each location runs both
+production and warehousing operations. The company has three locations: East Central, and West.
+The company is upgrading its Dynamics AX 2009 system to Dynamics 565 Finance.
+Current environment
+Munson s Pickles and Preserves Farm plans to migrate customizations, data, and integration from its
+legacy system into Dynamics 365 finance and operations apps. The Dynamics 365 finance and
+operations environment includes:
+•
+multiple cloud-hosted development environments using Microsoft Visual Studio 2017
+Questions & Answers PDF
+P-26
+http://www.justcerts.com
+•
+a Microsoft Azure DevOps project for source control
+•
+two tier 2 environments for user acceptance testing and staging, as wen as production
+Munson s Pickles and Preserves Farm is currently in the planning and development phase of the
+upgrade process- The company's internal development team needs additional development
+resources to address issues. The company already created a project that rs set up to use a custom
+model named GPExtensions.
+Integrations
+Munson’s Pickles and Preserves Farm has a new integration for its freight processing information.
+The internal development team created the secure file transfer protocol (SFTP) site for the source
+information to be stored and the staging table to house the source information once the data is
+added to Dynamics 365 Finance, information from the source will be transferred once a day from the
+source system and integrated with the target system. More than 10.000 records will be transferred
+over the integration. The company created an aggregate entity for the integration to minimize the
+amount of transmitted data.
+Munson s Pickles and Preserves Farm has added a new integration for freight processing where all
+item weights, dimensions, and other factors will be configured in the external portal while planning
+the loads. Once the load is planned, it will be integrated into Dynamics 36S finance and operations
+apps for the freight invoice processing to occur.
+No duplicate invoices or posting are associated with the freight invoice charges. The integration of
+this information from the source system is intended only for report creation and compilation
+purposes.
+Planned changes
+Munson’ s Pickles and Preserves Farm wants to change inventory forms to fit its current needs. Any
+modifications or enhancements must follow the existing functionality for forms m Dynamics 365
+Finance.
+Requirements
+Munson’s Pickles and Preserves Farm wants to change inventory forms to fit its current needs. Any
+modifications or enhancements must follow the existing functionality for forms m Dynamics 365
+Finance.
+Integrations
+All data from integrations have the same format as an existing Dynamics 365 Finance apps field. All
+enhancements or customizations must use existing assets before creating new functionality.
+Munson's Pickles and Preserves Farm wants to change its integration strategy to include real-time
+data from the freight processing source system. The inventory must update as it is sold from the
+system. That information will be updated in Dynamics 365 Finance.
+The freight processing integration requires the use of an SFTP site to store XML files from the source
+system. The additional integration will use OData and must be transferred in real time.
+A periodic batch job must
+•
+Pull data from the SFTP site.
+•
+Import the data to a staging table used to hold the information from the source system.
+•
+Map source data to the target table m Dynamics 365 Finance.
+The imported Load ID field must be added to the Sales Order header for all processed orders.
+Additional requirements for integrations, including other integration strategies, may be necessary as
+the company grows. Existing tables must be changed to include the Load ID. The database will need
+to be synched before adding the Load ID field.
+Changes
+Munson's Pickles and Preserves Farm must change the Inventory Status form to include more
+columns. It plans to create a table to enter the data for the Inventory Status form as a new data
+Questions & Answers PDF
+P-27
+http://www.justcerts.com
+source. The company wants to add both the Product Name field and Batch ID field to this new table.
+The current form includes the item number, location, license plate, product inventory dimensions,
+and quantity.
+The grid on the inventory Status form must include the product name by using the item number and
+legal entity. The user interface must be created to include the new columns and the data must be
+available to add to the gnd. The form must have only an Action Pane, a Navigation List a List Style
+Grid, a Details Header, and a Details Tab in the design and include the Load ID field.
+Munson's Pickles and Preserves Farm is currently in the process of adding the other required fields:
+one for Product Name and one for Batch ID- The new fields must be related to extended data types
+for the original fields on the existing data source for the Inventory Status form. Munson's Pickles and
+Preserves Farm plans to add the EcoResProductName and Batch ID data to the extended table for
+WHSTmpStatusChange. The fields on the table extension must be populated with data and visible on
+the inventory Status form on insert.
+Issues
+•
+The Internal development team has created the SFTP site connections, the staging table, and the
+batch Jobs for the new integration for freight processing. The development team needs to map the
+source data to the target table and the data management workspace. The development team notices
+errors with mapping target fields in the data management workspace. The team needs another
+developer to configure the table extensions, class extensions, and form extensions that are required
+for the planned changes.
+•
+The internal development team has issues adding the required fields to the inventory Status
+standard form. The team needs another developer to configure the table extensions, class
+extensions, and form extensions that are required for the planned changes.
+Question: 22
+HOTSPOT
+You need to create a chain of command method for inserting the data on the table for the new fields.
+How should you complete the code? To answer, select the appropriate configuration m the answer
+are
+a. NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-28
+http://www.justcerts.com
+Answer:
+Questions & Answers PDF
+P-29
+http://www.justcerts.com
+Explanation:
+https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/add-method-
+Questions & Answers PDF
+P-30
+http://www.justcerts.com
+table
+Question: 23
+You need to set up the recurring data integration to pull data from the SFTP site into Dynamics 365
+Finance Which API architecture type should you use?
+A. REST
+B. SOAP
+C. RPC
+D. JSON
+Answer: A
+Explanation:
+Question: 24
+DRAG DROP
+You need to add new fields to the standard form and organize the grid to meet the requirements.
+In which order should you perform the actions? To answer, move all actions from the list of actions to
+the answer area and arrange them in the correct order.
+Answer:
+Question: 25
+You need to select an integration strategy to meet the new freight processing requirement. Which
+two integration strategies can you use? Each correct answer presents a complete solution. NOTE:
+Each correct selection is worth one point.
+A. custom web service
+B. batch data API EC.
+C. OData
+D. asynchronous integration
+Questions & Answers PDF
+P-31
+http://www.justcerts.com
+Answer: A, C
+Explanation:
+Question: 26
+HOTSPOT
+You need to design integrations for the freight processing source system
+Which integration strategies should you implement? To answer, select the appropriate options In the
+answer area.
+NOTE: Each correct selection is with one point.
+Answer:
+Explanation:
+Question: 27
+You need to apply a pattern to the newly created form to satisfy the requirements. Which form
+pattern should you apply?
+A. Table of Contents
+B. Simple Let and Details
+C. List Page
+D. Details Master
+Answer: C
+Explanation:
+Question: 28
+DRAG DROP
+You need to map the target data fields in the Data management workspace for the custom data
+entity.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Questions & Answers PDF
+P-32
+http://www.justcerts.com
+Answer:
+Explanation:
+Question: 29
+DRAG DROP
+You need to create an extension of the table and perform a build and synchronize the newly
+extended table.
+Which three actions should you perform in sequence? to answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Question: 30
+A company uses Dynamics 365 Finance. You have two tables as shown:
+When an employee is deleted from EmplTable, the corresponding bank account information must
+automatically be deleted from EmplBankAccount.
+You need to ensure that the requirement is met
+Which two actions should you perform? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. Select the foreign key relation properties from EmplBankAccount.
+B. Set the value of the OnDelete property to Restricted.
+Questions & Answers PDF
+P-33
+http://www.justcerts.com
+C. Set the value of the OnDelete property to Cascade.
+D. Select the foreign key relation properties from EmplTable.
+Answer: A, C
+Explanation:
+Topic 4, Misc Questions
+Question: 31
+You have an enumeration named truckStatus that has the following statuses:
+• Empty
+• Loaded
+• Completed
+You have the following code:
+You need to extend this (enumeration and add the following statuses to the enumeration:
+Quarantine, InTransit. You must then modify code that validates the switch statement.
+Solution: Add a new case statement in the model of the existing code.
+Questions & Answers PDF
+P-34
+http://www.justcerts.com
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 32
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You have an enumeration named truckStatus that has the following statuses:
+Empty
+Loaded
+Completed
+You have the following code:
+Questions & Answers PDF
+P-35
+http://www.justcerts.com
+You need to extend this enumeration and add the following statuses to the enumeration:
+Quarantine, InTransit. You must then modify code that validates the switch statement.
+Solution: Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using the integer value of the enumeration.
+Does the solution meet the goal?
+A. Yes.
+B. No
+Answer: B
+Explanation:
+Question: 33
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You have an enumeration named truckStatus that has the following statuses:
+Empty
+Loaded
+Completed
+Questions & Answers PDF
+P-36
+http://www.justcerts.com
+You have the following code:
+You need to extend this enumeration and add the following statuses to the enumeration:
+Quarantine, InTransit. You must then modify code that validates the switch statement.
+Solution: Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using the enumeration value.
+Does the solution meet the goal?
+A. Yes.
+B. No
+Answer: A
+Explanation:
+Question: 34
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You create a new form in a project.
+You need to display tabs in a vertical alignment.
+Solution: Apply the Simple List pattern.
+Does the solution meet the goal?
+A. Yes
+B. No
+Questions & Answers PDF
+P-37
+http://www.justcerts.com
+Answer: B
+Explanation:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/simple-list-
+form-pattern
+Question: 35
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review/ screen.
+You create a new form in a project.
+You need to display tabs in a vertical alignment.
+Solution: Apply the Operational Workspaces pattern.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: A
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/section-
+tabbed-list-subpattern
+Question: 36
+Note: This question is part of a scries of questions that present the same scenario. Each question in
+the series contains a Unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You create a new form in a project.
+You need to display tabs in a vertical alignment.
+Solution: Apply the Details Master pattern.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Questions & Answers PDF
+P-38
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/section-
+tabbed-list-subpattern
+Question: 37
+You are a Dynamics 365 Finance developer. You create a class.
+You need to mark the class to ensure that when code is compiled, the process fails if a specific
+method is called in the source code.
+Which attribute should you use?
+A. SysObsoleteAttribute
+B. getAttributes
+C. SysEntryPointAttribute
+D. SysAttribute
+Answer: A
+Explanation:
+One use of the SysObsoleteAttribute class is to notify the compiler that the compile should fail if a
+particular method is called in the source code. The compiler rejects the compile, and displays the
+specific message that is stored in this use of the attribute.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-attribute-classes
+Question: 38
+HOTSPOT
+You are a Dynamics 365 Finance and Operations developer.
+You have the following code: (Line numbers are included for reference only.)
+Questions & Answers PDF
+P-39
+http://www.justcerts.com
+You need to evaluate the code.
+What is the correct output for the method? To answer, select the appropriate option in the answer
+area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-40
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-41
+http://www.justcerts.com
+Box 1: One, Two, Four, Fire
+The statements in the finally clause are executed when control leaves the try block, either normally
+or through an exception.
+Box 2: One, Three, Four, Five
+Box 3: One, Three
+Return ends the call.
+Box 4: One, Three, One, Two, Four, Five
+Retry restarts the try statement.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-exceptions
+Question: 39
+DRAG DROP
+You are a Dynamics 365 Finance developer for a company that sells pre-owned vehicles. When the
+Questions & Answers PDF
+P-42
+http://www.justcerts.com
+company acquires a new vehicle, vehicle identification (VIN) numbers are added to the VIN field in
+the CustTable.
+You need to create an event handler to validate that new VIN values are at least 10 characters long.
+Validation must occur when records are saved.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Step 1: Copy the validatingWrite event handler on the CustTable object (it is either validatingWrite or
+validatedWrite, there is no such option as validateWrite).
+Step 2: Add the event handler method to a class.
+Step 3: Add code to perform the validation.
+Question: 40
+HOTSPOT
+You are a Dynamics 365 Finance and Operations developer. You have the following code: (Line
+numbers are created for reference only.)
+Questions & Answers PDF
+P-43
+http://www.justcerts.com
+Which values does the info() method return? To answer, select the appropriate option in the answer
+area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-44
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: SID1234
+Parameters
+All methods have their own scope. A method can take one or more parameters. Within the scope of
+the method, these parameters are treated as local variables and are initialized with a value from the
+parameter in the method call. All parameters are passed by value, which means that you can't
+change the value of the original variable. You can change only the local variable in the method. This
+local variable is a copy of the original variable.
+Box 2: 5
+Questions & Answers PDF
+P-45
+http://www.justcerts.com
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-classes-
+methods
+Question: 41
+HOTSPOT
+You have a Dynamics 365 Finance and Operations environment.
+You have the following code: (Line numbers are included for reference only.)
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-46
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-47
+http://www.justcerts.com
+Box 1: Yes
+Class extension - Method wrapping and Chain of Command.
+The functionality for class extension, or class augmentation, has been improved. You can now wrap
+logic around methods that are defined in the base class that you're augmenting. You can extend the
+logic of public and protected methods without having to use event handlers. When you wrap a
+method, you can also access public and protected methods, and variables of the base class. In this
+way, you can start transactions and easily manage state variables that are associated with your class.
+Box 2: Yes
+In the following example, the wrapper around doSomething and the required use of the next
+keyword create a Chain of Command (CoC) for the method. CoC is a design pattern where a request
+is handled by a series of receivers. The pattern supports loose coupling of the sender and the
+receivers
+[ExtensionOf(classStr(BusinessLogic1))]
+final class BusinessLogic1_Extension
+{
+str doSomething(int arg)
+{
+// Part 1
+var s = next doSomething(arg + 4);
+// Part 2
+return s;
+}
+}
+Questions & Answers PDF
+P-48
+http://www.justcerts.com
+Box 3: Yes
+Instance and static methods can be wrapped by extension classes. If a static method is the target that
+will be wrapped, the method in the extension must be qualified by using the static keyword.
+Box 4: No
+Wrapper methods must always call next.
+Note: Wrapper methods in an extension class must always call next, so that the next method in the
+chain and, finally, the original implementation are always called. This restriction helps guarantee that
+every method in the chain contributes to the result.
+In the current implementation of this restriction, the call to next must be in the first-level statements
+in the method body.
+Here are some important rules:
+Calls to next can't be done conditionally inside an if statement.
+Calls to next can't be done in while, do-while, or for loop statements.
+A next statement can't be preceded by a return statement.
+Because logical expressions are optimized, calls to next can't occur in logical expressions. At runtime,
+the execution of the complete expression isn't guaranteed.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Question: 42
+You are a Dynamics 365 Finance developer.
+You have a table named FMVehicle that contains a field named Vehicleld. The table has a clustered
+index named Vehicleldldx on the Vehicleld field. You declare a table buffer named vehicle to refer to
+the table.
+You need to select all records from the FMVehicle table in ascending order based on Vehicleld field in
+the vehicle variable.
+Which embedded-SQL statement should you use?
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+Answer: C
+Questions & Answers PDF
+P-49
+http://www.justcerts.com
+Explanation:
+Question: 43
+HOTSPOT
+You have the following code:
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Box 1: Yes
+Add 1 to a date adds one day.
+Questions & Answers PDF
+P-50
+http://www.justcerts.com
+Box 2: No
+You cannot do a real2int conversion on a Date.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/customerengagement/on-
+premises/customize/types-of-fields
+Question: 44
+You are a Dynamics 365 Supply Chain Management developer.
+You are working on a project by using Visual Studio.
+Several users check out a custom form version control and modify the form.
+You need to find the user that has added a specific line of code to the form.
+What should you do?
+A. Open the object in Object Designer, select the title of the object, and then right-click View History.
+B. In Solution Explorer, navigate to the object and right-click View History.
+C. Using Visual Studio, navigate to the object. Add the object to a new solution, and then right-click
+View History.
+D. Using Visual Studio, navigate to the object in Application Explorer and right-click View History.
+Answer: D
+Explanation:
+In Visual Studio, Go to source control explorer > Select the object > right click > View history
+Reference:
+https://dynamicsuser.net/ax/f/developers/93354/how-to-rollback-a-change-set-completely-
+automatically-in-tfs
+Question: 45
+A company has an extension that makes changes to a base form.
+You need to identify all extension changes made to the base form.
+What are two possible ways to achieve the goal? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. Right-click the base form and select view references
+B. In search bar on the form extension element, enter the text e:
+C. In the search bar on the base form, enter the text e:.
+D. In the search bar on the form extension element, enter the text c:
+E. In the search bar on the base form, enter the text c:.
+Answer: AB
+Questions & Answers PDF
+P-51
+http://www.justcerts.com
+Explanation:
+A: Customization and Extension
+B: Example: Navigate to FMRental.Extension in the Tree Designer
+1. In the Visual Studio, in Solution Explorer, in the FleetManagement Discounts project, expand User
+Interface > Form Extensions.
+The FMRental.Extension element is an extension element that extends the functionality of the
+FMRental form by adding two new data sources and a new tab control.
+2. In Solution Explorer, double-click FMRental.Extension to open the designer.
+Questions & Answers PDF
+P-52
+http://www.justcerts.com
+3. In the designer's search box, type 'e:' as shown in the image below. This filters the current designer
+to only show nodes that belong to the current extension.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/customize-
+model-elements-extensions
+Question: 46
+You are a Dynamics 365 Finance developer. You have a virtual machine that includes Visual Studio.
+You need to display the elements by model. What should you do?
+A. Select Metadata Search from the Dynamics 365 menu.
+B. Select Model Management from the menu and then select View all package dependencies
+C. Right-click the Application Object Tree (AOT) node in Application Explorer and select Model View.
+D. Select Model Management from the menu and then select Refresh Models.
+Answer: C
+Explanation:
+Questions & Answers PDF
+P-53
+http://www.justcerts.com
+In Microsoft Visual Studio, on the Dynamics 365 menu, click Model Management > Refresh Models.
+Open Application Explorer by clicking View > Application Explorer.
+Right-click the AOT root node, and then click Model view.
+A list of installed models is displayed.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/manage-runtime-
+packages
+Question: 47
+You are a Dynamics 365 Finance developer. You are testing a workflow in a user acceptance testing
+environment. You need to ensure that a specific user can accept purchase requisitions only if the
+requisition is in a specific status. Which two options can you configure to achieve the goal? Each
+correct answer presents a complete solution. NOTE: Each correct selection is worth one point.
+A. conditional decision
+B. approval process
+C. manual task
+D. manual decision
+E. automated task
+Answer: AB
+Explanation:
+Reference:
+https://docs.microsoft.com/en-sg/dynamics365/fin-ops-core/fin-ops/organization-
+administration/configure-conditional-decision-workflow
+Question: 48
+You are using the SysTest framework to test code in Visual Studio.
+You need to create a unit test class.
+Which three attributes can you use to create the class? Each correct answer presents a complete
+solution.
+NOTE: Each correct selection is worth one point.
+A. Test Property
+B. EntryPoint
+C. Owner
+D. Priority
+E. TestFilter
+Answer: ACD
+Explanation:
+Questions & Answers PDF
+P-54
+http://www.justcerts.com
+The SysTest framework now supports the major test attributes in the adaptor to be on par with the
+MSTest framework adaptor. This includes attributes like Category, Owner, Priority, and Test Property.
+Note:
+The Priority attribute SysTestPriority, which requires an integer value, is now available. A priority can
+only be specified once, but is supported on both the class and method level, with method level
+taking precedence over class level.
+The Owner attribute, SysTestOwner, has also been added. This attribute was technically already
+supported for filtering in the Test Toolbox window, but the attribute itself was missing in X++. Similar
+to Priority, an owner can only be specified once and is supported on both the class and method level,
+with the method level taking precedence.
+SysTestProperty specifies a property and a value (two strings), and can now be used in the Test
+Toolbox window in Visual Studio. Test Property can be specified multiple times, and can exist on both
+the class and method level.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/perf-test/systest-filtering
+Question: 49
+DRAG DROP
+A company has a Dynamics 365 Finance and Operations environment.
+You need to implement indices for new tables.
+Which types of indexes should you use? To answer, drag the appropriate types of indexes to the
+correct requirements. Each type of index may be used once, more than once, or not at all. You may
+need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Questions & Answers PDF
+P-55
+http://www.justcerts.com
+Explanation:
+Box 1: Primary
+Box 2: Clustered
+A clustered index is a special type of index that reorders the way records in the table are physically
+stored.
+Box 3: Non-clustered
+Reference:
+https://docs.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-
+indexes-described
+Question: 50
+You are a Dynamics 365 Finance developer. You have a solution that records product weights. You
+must store up to four decimals of precision by using a standard Extended Data Type (EDT). You need
+to add the field in a new table.
+Which EDT should you extend?
+A. Weight
+B. MarkupValue
+C. WeightBase
+D. AmountMST
+Answer: C
+Explanation:
+Weight data can be maintained with a maximum of two decimals by default. If you require the ability
+to enter, maintain, and view weight data with a maximum precision of six decimals, you must extend
+the decimal point precision for the WeightBase extended data type.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/decimal-point-
+precision
+Questions & Answers PDF
+P-56
+http://www.justcerts.com
+Question: 51
+You are working with extended data types in Visual Studio.
+You need to create an extension of an Extended Data Types (EDT) that is derived from base data
+types. Which three properties can be modified? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. Label
+B. String size
+C. Alignment
+D. IsExtensible
+E. Form help
+Answer: ABE
+Explanation:
+String size can be defined only on root EDTs. The system will use the largest value that is defined
+across the EDT and its extensions.
+Labels and Help text properties can be changed by an extension, but only one value can remain.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/extensible-edts
+Question: 52
+You are a Dynamics 365 Finance developer. You need to create an extension class. Which action
+should you perform?
+A. Add the class buffer as the first parameter.
+B. Mark the class as final.
+C. Mark the class as public.
+D. Mark the class as protected.
+Answer: B
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Question: 53
+You have a table in which multiple properties must be changed. Multiple table properties are locked
+down at the base table and must not be overwritten.
+You need to modify the table properties by extending the table.
+Questions & Answers PDF
+P-57
+http://www.justcerts.com
+Which table property can you populate in a table extension by using the property sheet?
+A. Created by
+B. Table group
+C. Configuration key
+D. Clustered index
+Answer: A
+Explanation:
+You can now modify the following properties through the property sheet:
+Created By
+Created Date Time
+Modified By
+Modified Date Time
+Country Region Codes
+Reference:
+https://docs.microsoft.com/sv-se/dynamics365/fin-ops-core/dev-itpro/extensibility/modify-
+properties
+Question: 54
+HOTSPOT
+You have the following class definition:
+You need to create an extension class and create a new static method in it that converts miles to
+kilometers and then call the method from another class.
+How should you complete the code and call the method? To answer, select the appropriate options
+Questions & Answers PDF
+P-58
+http://www.justcerts.com
+in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Box 1: final class CustUnitConv_Extension
+Box 2: var km = UnitConv::miToKm(62.1371);
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Question: 55
+You are creating a new form in Visual Studio.
+You need to apply the Simple List pattern and apply the pattern to a form.
+What are the two possible ways to achieve the goal? Each correct answer presents a complete
+solution.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-59
+http://www.justcerts.com
+A. Use the Application Object Tree (AOT).
+B. Use the designer.
+C. Use form statistics.
+D. Use metadata properties.
+Answer: AB
+Explanation:
+Question: 56
+DRAG DROP
+A company plans to deploy Dynamics 365 Unified Operations.
+You need to recommend deployment options for the company.
+What should you recommend? To answer, drag the appropriate deployment options to the correct
+application requirement. Each deployment option may be used once, more than once, or not at all.
+You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-60
+http://www.justcerts.com
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/cloud-prem-
+comparison
+Question: 57
+You are a Dynamics 365 Finance developer.
+You have a form that displays customer records by using a listpage control. You must add related
+sales total information for the selected customer to the form.
+You need to display the required related sales total information.
+What should you add to the form?
+A. a quick filter
+B. a factbox
+B. an external feed
+C. a tile
+E. a custom lookup
+Answer: B
+Explanation:
+A list page presents a set of data on a user interface that is optimized so that you can browse records,
+find the right record, and then take an action upon that record. The list page lets the user search,
+filter, and sort the data. FactBoxes on the right side of the grid show related data for the active
+record.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/list-page-
+form-pattern
+Question: 58
+You are developing a customization for Dynamics 365 Finance.
+The customization must extend objects from the Application Foundation package.
+Questions & Answers PDF
+P-61
+http://www.justcerts.com
+You need to create and configure a new model for the customization.
+Which two actions should you perform? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. Create a new model that builds into its own separate assembly.
+B. Reference the Application Foundation package when creating the extension model.
+C. Create a new model that is part of an existing package.
+D. Assign the model to the USR layer.
+E. Create an extension class that references the Application Foundation.
+Answer: AB
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/class-
+extensions
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/model-split
+Question: 59
+You need to prepare to deploy a software deployable package to a test environment. What are two
+possible ways to achieve the goal?
+Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. In Visual Studio, create a Dynamics 365 deployment package and upload the package to the as
+B. In Azure DevOps, queue a build from the corresponding branch and upload the model to the asset
+library.
+C. In Azure DevOps, queue a build from the corresponding branch and upload the package to the
+asset library.
+D. In Visual Studio, export the project and upload the project to the asset library.
+Answer: AC
+Explanation:
+Reference:
+https://marketplace.visualstudio.com/items?itemName=Dyn365FinOps.dynamics365-finops-tools
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/create-apply-
+deployable-package
+Question: 60
+DRAG DROP
+You are configuring your developer environment by using Team Explorer.
+Questions & Answers PDF
+P-62
+http://www.justcerts.com
+There are several developers working on a customization.
+You need to ensure that all code is checked in and then merged to the appropriate branches.
+In which order should you perform the actions? To answer, move all actions from the list of actions to
+the answer area and arrange them in the correct order.
+NOTE: More than one order of answer choices is correct. You will receive credit for any of the correct
+orders you select.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-63
+http://www.justcerts.com
+Reference:
+https://docs.microsoft.com/en-us/azure/devops/repos/tfvc/branching-strategies-with-
+tfvc?view=azure-devops
+Question: 61
+HOTSPOT
+You have a Dynamics 365 Finance and Operations development environment.
+You must add default filters to the fleet management form. You must view only sales that occur in the
+current sales period and where the Customer name field contains the next Wholesales.
+You need to configure filtering.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-64
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-65
+http://www.justcerts.com
+Question: 62
+HOTSPOT
+You are a Dynamics 365 Finance and Operations developer.
+Users are experiencing slower load times for the All Customers form.
+You need to update caching for CustTable to improve data retrieval times.
+How should you configure CacheLookup properties? To answer, select the appropriate options in the
+answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-66
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: Entire table
+In Microsoft Dynamics AX, groups of records can be cached all at once with set-based caching. Set-
+based caching can be implemented in two ways:
+At design time, by setting the table's CacheLookup property to EntireTable.
+In code, by using the RecordViewCache class.
+Questions & Answers PDF
+P-67
+http://www.justcerts.com
+Box 2: Found
+Record caching is enabled for a table when all the following statements are true:
+The CacheLookup property on the table is enabled by setting it to one of the following values:
+NotInTTS, Found, FoundAndEmpty.
+The record buffer disableCache method has not been called with a parameter of true.
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/set-based-caching
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/single-record-caching
+Question: 63
+Contoso. Ltd. uses Dynamics 365 Finance. You receive reports of performance issues with the app.
+You need to use Performance Timer to investigate the issues. Which URL should you use?
+A. https://contoso.cloudax.dynamics.com/?cmp=USMF&debug=perftimer
+B. https://contoso.cloudax.dynamics.com/?cmp=USMF&debug=develop&mi=VendTableListPage
+C. https://contoso.cloudax.dynamics.com/?cmp=USMF&mi=performancetimer
+D. https://contoso.cloudax.dynamics.com/?cmp=USMF=debug=developer
+Answer: B
+Explanation:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/perf-test/performance-timer
+Question: 64
+HOTSPOT
+You are a Dynamics 365 Finance and Operations developer.
+You need to monitor system performance.
+Which tools should you use? To answer, select the appropriate option in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-68
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-69
+http://www.justcerts.com
+Box 1: LCS Environment Monitoring tool
+Microsoft Dynamics Lifecycle Services (LCS) provides to help you monitor, diagnose, and analyze the
+health of the Finance and Operations environments that you manage.
+Box 2: Trace Parser
+You can use the Trace parser to consume traces and analyze performance in your deployment.
+Box 3: SQL Profiler
+Incorrect Answers:
+Fiddler:
+Fiddler can help in different ways with Dynamics 365 troubleshooting, including determine what
+errors are being reported, and by speeding up the JavaScript development process.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/lifecycle-
+services/monitoring-diagnostics
+Question: 65
+DRAG DROP
+Questions & Answers PDF
+P-70
+http://www.justcerts.com
+A company uses Dynamics 365 Unified Operations.
+You need to implement role-based security for a set of fields in a table.
+How should you arrange the security elements? To answer, drag the appropriate security elements to
+the correct locations. Each element may be used once, more than once, or not at all. You may need
+to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-71
+http://www.justcerts.com
+The following illustration shows the elements of role-based security and their relationships.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/role-based-
+security
+Question: 66
+DRAG DROP
+You are a Dynamics 365 Finance and Operations developer.
+You need to use the Extensible Data Security (SDS) framework to restrict to the data in the Sales table
+form based on the customer group and the role of the user.
+Questions & Answers PDF
+P-72
+http://www.justcerts.com
+Which four actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Step 1: Create a new user role and add required privileges.
+Individual security permissions are combined into privileges, and privileges are combined into
+duties. The administrator grants security roles access to the program by assigning duties and
+privileges to those roles.
+Questions & Answers PDF
+P-73
+http://www.justcerts.com
+Step 2: Assign the newly created role to the user.
+Step 3: Define the list of constrained tables.
+Add the constrained tables and views.
+Step 4: Define the context of the rule.
+Set the context.
+Set the ContextType property to one of the following:
+ContextString – Set the property to this value if a global context is to be used to determine whether
+the policy should be applied. When required, this context string needs to be set by the application
+using the XDS::SetContext API.
+RoleName – Set the property to this value if the policy should be applied only if a user in a specific
+role accesses the constrained tables.
+RoleProperty – Set the property to this value if the policy is to be applied only if the user is a member
+of any one of a set of roles that have the ContextString property set to the same value.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/security-
+architecture
+Questions & Answers PDF
+P-74
+http://www.justcerts.com
+https://community.dynamics.com/365/b/exploringdynamics365/posts/extensible-data-security-in-
+d365
+Question: 67
+You are Dynamics 36S Finance developer.
+You need to explain the performance advantages of the different concurrency models.
+What are three performance advantages of optimistic concurrency control over pessimistic
+concurrency control? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. One record cannot be selected for update by two different processes at the same time.
+B. Records are locked as soon as they are retrieved from the database.
+C. Records are locked for a shorter length of time.
+D. Fewer resources are used to lock records during updates.
+E. Records remain available for other processes while they are selected from the database.
+Answer: CDE
+Explanation:
+Optimistic Concurrency only locks records from the time when the actual update is performed.
+Following are the advantages of using OCC:
+Records remain available for other processes to update if they have been selected from the database
+but haven't yet been updated.
+Records are locked for a shorter length of time.
+Fewer resources are used to hold the locks during the update process.
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/optimistic-concurrency-control
+Question: 68
+DRAG DROP
+You are a Dynamics 365 Finance and Operations developer.
+You have a report in an existing model that connects with the following objects:
+in-memory table
+data provider class
+controller class
+contract class
+The report is locked for modifications.
+You need to create an extension of the in-memory table in a model and you add the new field to the
+extension.
+Questions & Answers PDF
+P-75
+http://www.justcerts.com
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Question: 69
+You are a Dynamics 365 Finance developer.
+You need to deploy a new report in a developer environment.
+From which two locations can you deploy the report? Each correct answer presents a complete
+solution.
+NOTE: Each correct selection is worth one point.
+A. Application Explorer
+B. Package deployment
+C. Solution Explorer
+D. Build Model option
+E. Build project
+Questions & Answers PDF
+P-76
+http://www.justcerts.com
+Answer: BC
+Explanation:
+Question: 70
+HOTSPOT
+You are creating a Dynamics 365 Finance and Operations report. You cannot query the data for the
+report directly.
+You must include parameters to specify data for the report.
+You need to create the report.
+What should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-77
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: Data contract class
+A data contract class defines the parameters for a report that is bound to a report data provider
+(RDP) class. You can specify one or more groups of report parameters, the order of the groups, and
+the order in which the report parameters appear in a print dialog box.
+Box 2: Report data provider class
+Report data provider class – processes business logic based on parameters and a query, and then
+returns the tables as a dataset for the report.
+Box 3: DataContractAttribute
+DataContractAttribute – This attribute is applied to an X++ class and specifies that the class can be
+used as a data contract (that it should be serialized).
+Box 4: DataMemberAttribute
+DataMemberAttribute – This attribute is applied to a parm (parameter) method on an X++ data
+contract class and specifies that the data member should be serialized.
+Questions & Answers PDF
+P-78
+http://www.justcerts.com
+Box 5: SRSReportParameterAttribute
+You set the SRSReportParameterAttribute attribute to the data contract you created for the RDP
+class.
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/appuser-itpro/how-to-use-a-report-data-
+provider-class-in-a-report
+Question: 71
+DRAG DROP
+You are a Dynamics 365 Finance and Operations developer.
+The sales department manager must to be able to view total customers by region and total sales by
+regions.
+You need to build key performance indicators (KPIs) and display them on a tile in the application.
+How should you model the KPI? To answer, drag the appropriate objects to the correct KPI
+components. Each object may be used once, more than once, or not at all. You may need to drag the
+split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Agg M - Agg Dim - Agg Dim
+Question: 72
+You are Dynamics 365 Finance developer.
+You need to initialize an embedded Microsoft Power Bl report.
+Which code segment should you add to the form initialization method?
+Questions & Answers PDF
+P-79
+http://www.justcerts.com
+A. addReportControl(formGroupControl)
+B.
+initializeReportControlInternal(powerBIConfiguration,
+reportparameters,
+reportControl,
+showError)
+C. InitializeReportControl(workspaceName, Formgroup)
+D. deployorUpdateReport(powerBIConfiguration, reportName, resourceName)
+Answer: B
+Explanation:
+PBIReportHelper.initializeReportControl method is used to embed a Power BI report (.pbix resource)
+in a form group control.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/add-analytics-tab-
+workspaces?toc=%2Ffin-and-ops%2Ftoc.json
+Question: 73
+You are a Dynamics 365 Finance developer. You create a key performance indicator (KPI) in a
+development environment. You need to display the KPI. What should you do?
+A. Add the KPI to an existing form.
+B. Create a tile and add the KPI to the tile.
+C. Create a new workspace and add the KPI to the workspace.
+Answer: C
+Explanation:
+KPIs and aggregate data that are shown on the dashboard, or a workspace, can be secured by using
+menu items.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/model-aggregate-
+data
+Question: 74
+You are training a new Dynamics 365 Finance developer.
+You need to recommend where asynchronous integrations should be used instead of synchronous
+integrations.
+For which scenario should you recommend asynchronous integration?
+A. When products are updated in Finance and Operations, a third-party application that contains the
+same product information needs to also be updated in near real-time.
+B. A company uses an on-premises inventory management system that needs to receive sales order
+data every hour throughout the day.
+C. A company uses workflow for purchasing approvals, which then sends just-in-time approval
+Questions & Answers PDF
+P-80
+http://www.justcerts.com
+information to a third-party application for approvers to review.
+D. A manufacturer wants to move production data from an on-premises deployment Dynamics 365
+Finance in near real-time.
+Answer: B
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview
+Question: 75
+DRAG DROP
+A company uses Dynamics 365 Unified Operations.
+Client companies require weekly updates for services performed. You create data entity by using the
+Data Entity wizard.
+You need to expose a list of services to external business companies.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-81
+http://www.justcerts.com
+Step 1: Synchronize the database
+Entities are created as views in Microsoft SQL Server, and staging tables are also added. Therefore,
+you must sync a database when you build entities.
+Step 2: Build the solution
+Build your project
+In Solution Explorer, right-click your project, and then click Properties.
+Change the value of the Synchronize database on build property to True, and then click OK. This
+property must be set only one time per project.
+On the Visual Studio toolbar, click Build > Build Solution to build the project.
+Step 3: Configure properties for the data entity
+Questions & Answers PDF
+P-82
+http://www.justcerts.com
+After build visually validate and customize an entity
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/build-
+consuming-data-entities
+Question: 76
+DRAG DROP
+A company uses Dynamics 365 Unified Operations.
+You need to integrate the system with third-party applications.
+Which data integration strategies should you use? To answer, drag the appropriate data integration
+strategies to the correct scenarios. Each strategy may be used once, more than once, or not at all.
+You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-83
+http://www.justcerts.com
+Box 1: custom service
+Custom service peak data volume is 1,000 records per hour.
+Box 2: batch data API
+This scenario is best implemented by using batch data APIs, which has a peak data volume of
+300,000 records per hour.
+Box 3: OData endpoint
+Peak data volume for reading Odata status of orders is 5,000 records per hour.
+This scenario is best implemented by using the OData service endpoints to read order status
+information.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview
+Question: 77
+HOTSPOT
+You are creating entities that will have unmapped fields.
+You need determine which types of unmapped fields to use.
+Which field types should you use? To answer, drag the appropriate field types to the correct
+requirements. Each field type may be used once, more than once, or not at all. You may need to drag
+the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-84
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-85
+http://www.justcerts.com
+Box 1: Computed
+Computed field: Value is generated by an SQL view computed column.
+During read, data is computed by SQL and is fetched directly from the view.
+Box 2: Computed
+Box 3: Virtual
+Virtual field:
+Is a non-persisted field.
+Is controlled by custom X++ code.
+Read and write happens through custom X++ code.
+Virtual fields are typically used for intake values that are calculated by using X++ code and can't be
+replaced by computed columns.
+Box 4: Virtual
+Virtual field is a non-persisted field.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entity-
+computed-columns-virtual-fields
+Question: 78
+DRAG DROP
+A company is migrating from a legacy system to Dynamics 365 Unified Operations.
+You need to import the customer data by using the Data Management workspace.
+In which order should you perform the actions? To answer, move the appropriate actions from the
+list of actions to the answer area and arrange them in the correct order.
+Questions & Answers PDF
+P-86
+http://www.justcerts.com
+Answer:
+Explanation:
+Step 1: Create a new import project.
+Step 2: Specify the project category for the import.
+Step 3: Specify the Source Data Format.
+Step 4: Specify the target entity.
+Step 5: Import the source file to the project.
+Questions & Answers PDF
+P-87
+http://www.justcerts.com
+The import process is done through the Import tile in the Data Management workspace.
+Import a data package
+Log into the environment using a login with sufficient privileges (typically this is the Administrator
+role).
+On the dashboard, click the Data Management workspace.
+Click the Import tile.
+On the next page, do the following:
+Provide a name.
+In the Source Data Format field, select Package.
+Click the Upload button and choose the appropriate package file from the location for the data being
+imported. This will import all the files from the package.
+Click Save, and then click Import.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities-
+data-packages
+Question: 79
+You are a Dynamics 365 Finance and Operations developer.
+You need to create an extension class.
+Which action should you perform?
+A. Mark the class as final.
+B. Add the suffix .extension to the file name.
+C. Mark the class as protected.
+D. Mark the class as private.
+Answer: A
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Question: 80
+You are training a new Dynamics 365 Finance developer.
+You need to explain the relationships between models, packages, and projects to the new hire.
+Which three design concepts should you explain? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. A project can contain elements from multiple models.
+Questions & Answers PDF
+P-88
+http://www.justcerts.com
+B. A model is a group or collection of elements that constitute a distributable software solution.
+C. A Visual Studio project can belong to more than one model.
+D. A model is a design time concept.
+E. A package is a deployment unit that may contain one or more models.
+Answer: BDE
+Explanation:
+B: A model is a group of elements, such as metadata and source files, that typically constitute a
+distributable software solution and includes customizations of an existing solution.
+D: A model is a design-time concept, for example a warehouse management model or a project
+accounting model.
+E: A package is a deployment and compilation unit of one or more models.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/models
+Question: 81
+DRAG DROP
+You are a Dynamics 365 Finance developer.
+Users must be able to view a filtered customer list from within a workspace.
+You need to add the customer form to a workspace.
+Which four actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them on the correct order.
+Questions & Answers PDF
+P-89
+http://www.justcerts.com
+Answer:
+Explanation:
+Step 1:Open the customer form and apply filters to the grid.
+To add a list to a workspace, first sort or filter the list on the page so that it shows the information as
+you want it to appear in the workspace.
+Step 2: Select the General menu item then select Add to workspace
+Questions & Answers PDF
+P-90
+http://www.justcerts.com
+This workspace will be selected in step 3.
+Step 3: Select the Options actions pane tab and then select Add to workspace.
+For some pages that include lists, the Add to workspace personalization feature is available in the
+Personalize group on the Options tab of the Action Pane. This feature lets you push relevant
+information from the current list to a specific workspace.
+Step 4: Select Configure
+After you select Configure, a dialog box appears, where you can select the columns that should
+appear in the list in the workspace.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/personalize-user-
+experience
+Question: 82
+DRAG DROP
+You are a Dynamics 365 Finance developer.
+You need to troubleshoot performance issues for a client.
+Questions & Answers PDF
+P-91
+http://www.justcerts.com
+Which Lifecycle Services (LCS) tools should you use for each environment? To answer, drag the
+appropriate environment types to the correct tools. Each environment type may be used once, more
+than once, or not at all. You may need to drag the split bar between panes scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Box 1: User Acceptance Testing (UAT) and Build
+Box 2: User Acceptance Testing (UAT) Only
+Not all environments contain all the tools. The following table shows the tools that are available for
+each type of environment.
+Questions & Answers PDF
+P-92
+http://www.justcerts.com
+Box 3: Build only
+Reference:
+http://axhelper.com/?p=16527
+Question: 83
+You are a Dynamics 365 Finance developer. You have two tables as shown in the following exhibit:
+You need to configure Table1 to ensure that records cannot be deleted from Table1 if Table2 contains
+related records.
+Which value should you use for the OnDelete property?
+A. None
+B. Cascade
+C. Cascade + Restricted
+D. Restricted
+Answer: D
+Questions & Answers PDF
+P-93
+http://www.justcerts.com
+Explanation:
+Example of Restricted
+Suppose we have two tables (Customer & Order) and the relation is of One-To-Many i.e Customer
+can have many orders.
+So on a parent table i.e.(Customer) if I set a delete action property to “RESTRICTED” for Order table.
+Then If I go and delete the record from a Customer table. It will first check the record in the child
+table and if exist that warning prompt saying that first we need to delete a record from child table.
+Incorrect Answers:
+B: Example of Cascade:
+Suppose we have two tables (Customer & Order) and the relation is of One-To-Many i.e. Customer
+can have many orders.
+So on a parent table i.e.(Customer) if I set a delete action property to “CASCADE” for Order table.
+Then If I go and delete the record from a Customer table. It will also delete all the related records in
+Order table automatically.
+C: Example of Cascade + Restricted
+Suppose we have three tables (Person ,Customer & Order) Now Person is a parent of Customer
+table, and Customer is a parent of Order table having (One-To-Many) relations
+If I set a Delete action property on Person table to “CASCADE” for customer table and If I set a
+Delete Action property on a CUSTOMER table for Order table to “CASCADE +RESTRICTED”.
+So if I delete a record from Customer table then It will first check the record in the child table(order
+table) and if exist that warning prompt saying that first we need to delete a record from child table.
+But if I delete a record from Person table it will automatically delete a record in Customer table and
+all records related to customer table in Order table would also be deleted.
+Reference:
+https://amazingax.wordpress.com/2013/01/13/microsoft-dynamics-ax-2012example-of-
+cascaderestricted-and-cascade-restricted-delete-action-property-for-a-table-relation/
+Question: 84
+You are a Dynamics 365 Finance developer.
+You need to ensure that an integration is triggered when a specific process starts.
+Which tool should you use to retrieve the status from the Production order?
+A. Batch job
+B. Periodic flow
+C. Business event
+D. Recurring Data Entity export
+Answer: C
+Explanation:
+Questions & Answers PDF
+P-94
+http://www.justcerts.com
+Business events can be used as triggers from D365FO in Power Automate/MS Flow in an end to end
+way.
+Reference:
+https://community.dynamics.com/ax/b/happyd365fo/posts/triggers-using-business-event-in-power-
+automate-and-microsoft-dynamics-365-finance-and-operations
+Question: 85
+HOTSPOT
+You create the following cloud-based Dynamics 365 Finance environments:
+A developer creates code extensions in the Development environment. The developer checks the
+code changes into an Azure DevOps branch.
+You need to deploy the code changes to the Standard Acceptance Test environment.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-95
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: Build the code in the DevOps pipeline.
+Box 2: Asset library
+Run the export to the Asset library in Microsoft Dynamics Lifecycle Services (LCS).
+Box 3: Select Maintain and Apply updates.
+eprovision the target environment
+If you copy a database between environments, the copied database won't be fully functional until
+you run the Environment reprovisioning tool to make sure that all Commerce components are up to
+Questions & Answers PDF
+P-96
+http://www.justcerts.com
+date.
+Follow these steps to run the Environment reprovisioning tool.
+In your project's Asset Library, in the Software deployable packages section, click Import.
+From the list of shared assets, select the Environment Reprovisioning Tool.
+On the Environment details page for your target environment, select Maintain > Apply updates.
+Select the Environment Reprovisioning tool that you uploaded earlier, and then select Apply to apply
+the package.
+Monitor the progress of the package deployment.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/database/dbmovement-
+scenario-exportuat#back-up-to-the-asset-library
+Question: 86
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are adding a new field to the SalesTable form.
+You must use an extension to add a status field onto the form.
+You need to create the extension in the Application Object Tree (AOT) and add the extension to the
+demoExtensions model.
+Solution: Navigate to the user interface forms section for the SalesTable form and create an
+extension.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: A
+Explanation:
+You can customize model elements by creating extensions.
+In Dynamics 365 Finance and Operations, the new fields will need to be added via a table extension.
+Create the extensions on the SalesTable.
+Reference:
+https://stoneridgesoftware.com/how-to-extend-sales-order-update-functionality-to-custom-fields-
+in-d365-finance-and-operations/
+Questions & Answers PDF
+P-97
+http://www.justcerts.com
+Question: 87
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are adding a new field to the SalesTable form.
+You must use an extension to add a status field onto the form.
+You need to create the extension in the Application Object Tree (AOT) and add the extension to the
+demoExtensions model.
+Solution: Navigate to the user interface forms section for the SalesTable form and create a
+customization.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Instead navigate to the user interface forms section for the SalesTable form and create an extension.
+Note: In Dynamics 365 Finance and Operations, the new fields will need to be added via a table
+extension. Create the extensions on the SalesTable.
+Reference:
+https://stoneridgesoftware.com/how-to-extend-sales-order-update-functionality-to-custom-fields-
+in-d365-finance-and-operations/
+Question: 88
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are adding a new field to the SalesTable form.
+Questions & Answers PDF
+P-98
+http://www.justcerts.com
+You must use an extension to add a status field onto the form.
+You need to create the extension in the Application Object Tree (AOT) and add the extension to the
+demoExtensions model.
+Solution: Add a new form object to the project and name the form SalesTable.Extension.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Instead navigate to the user interface forms section for the SalesTable form and create an extension.
+Note: In Dynamics 365 Finance and Operations, the new fields will need to be added via a table
+extension. Create the extensions on the SalesTable.
+Reference:
+https://stoneridgesoftware.com/how-to-extend-sales-order-update-functionality-to-custom-fields-
+in-d365-finance-and-operations/
+Question: 89
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are developing a form for Dynamics 365 Finance.
+You need to add a button that allows users to run a report.
+Solution: Create an output menu item. Add the output menu item to the form button and then link
+the report to the output menu item.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: A
+Questions & Answers PDF
+P-99
+http://www.justcerts.com
+Explanation:
+https://docs.microsoft.com/en-us/dynamicsax-2012/appuser-itpro/how-to-create-a-menu-item-for-
+a-report
+Question: 90
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are developing a form for Dynamics 365 Finance.
+You need to add a button that allows users to run a report.
+Solution: Create an action menu item. Add the action menu item to the form button and then link
+the report to the action menu item.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: A
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/action-
+controls
+Question: 91
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are developing a form for Dynamics 365 Finance.
+You need to add a button that allows users to run a report.
+Solution: Create a display menu item. Add the menu display item to the form button and then link
+Questions & Answers PDF
+P-100
+http://www.justcerts.com
+the report to the display menu item.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 92
+You are a Dynamics 365 Finance developer.
+You must extend the validate method of the SalesLine table by using Chain of Command. The value
+of a variable named SalesPrice must be greater than or equal to zero when adding new lines.
+You need to create an extension class.
+Which two code segments can you use? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-101
+http://www.justcerts.com
+Questions & Answers PDF
+P-102
+http://www.justcerts.com
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+Answer: CD
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/validations-
+defaults-unmapped-fields
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Question: 93
+You are a Dynamics 365 Finance developer. You have the following Extended Data Types (EDTs):
+Questions & Answers PDF
+P-103
+http://www.justcerts.com
+You plan to modify the EDT properties by using an extension.
+You need to determine which operations can be performed.
+Which operation is possible?
+A. Create an extension for AccountBase and decrease the field size.
+B. Create an extension for AccountId and increase the field size.
+C. Create a derived EDT for AccountId and decrease the field size.
+D. Create an extension for AccountBase and increase the field size.
+Answer: D
+Explanation:
+You can only set the new String size to a value equal to or larger than the base EDT value.
+Incorrect Answers:
+B, C: You can only modify the value if the EDT does not extend from another EDT.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/modify-edt
+Question: 94
+You have a table in which multiple properties must be changed. Multiple table properties are locked
+down at
+the base table and must not be overwritten.
+You need to modify the table properties by extending the table.
+Which table property can you populate in a table extension by using the property sheet?
+A. Primary index
+B. Configuration key
+C. Save data per company
+D. Modified date time
+Answer: D
+Explanation:
+You can now modify the following properties through the property sheet:
+Modified Date Time
+Questions & Answers PDF
+P-104
+http://www.justcerts.com
+Created By
+Created Date Time
+Modified By
+Country Region Codes
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/modify-
+properties
+Question: 95
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You need to add a new status named InTransit to the SalesTable.SalesStatus field and use the status
+in code.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-105
+http://www.justcerts.com
+Box 1: Create an extension of SalesStatus
+To modify properties on an existing field in a table, you must first create an extension for the table.
+Box 2: SalesStatus::InTransit
+Incorrect Answers:
+Overlay: Overlaying code, the now-outdated way to implement customer-specific functionality under
+Dynamics AX, involved customizing programming within Microsoft’s code and recompiling the
+application.
+Reference:
+https://docs.microsoft.com/sv-se/dynamics365/fin-ops-core/dev-itpro/extensibility/modify-existing-
+field
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/extensible-
+enums
+Question: 96
+You add a field to the SalesTable entity by using an extension.
+You need to ensure that the new field is available for use in forms, reports, and code.
+What are three possible ways to achieve this goal? Each correct answer presents a complete
+solution.
+NOTE: Each correct selection is worth one point.
+A. Right-click the table and select Synchronize.
+B. Navigate to the Dynamics 365 menu and select Synchronize database.
+C. Right-click the solution and select Synchronize with database.
+D. Set the project property for Synchronize database on build to true and build the solution.
+E. Right-click the project and select Synchronize with database.
+Questions & Answers PDF
+P-106
+http://www.justcerts.com
+Answer: BDE
+Explanation:
+Question: 97
+DRAG DROP
+An organization uses Visual Studio to develop customizations for Dynamics 365 Supply chain
+Management.
+You need to create an extension for the CustTable form and add the extension to the Visual Studio
+project.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+1. In AOT, right-click CustTable form
+2. Select Create Extension
+3. Rename the new CustTable extension
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-
+extension-example
+Questions & Answers PDF
+P-107
+http://www.justcerts.com
+Question: 98
+HOTSPOT
+A user reports that a form takes a long time to load. You suspect that the issue relates to a display
+method.
+You need to resolve the issue.
+Which actions should you perform? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-108
+http://www.justcerts.com
+Box 1: Yes
+The caching will avoid executing the display method unnecessarily.
+To improve the performance of a display method, you can cache the method.
+Box 2: No
+Box 3: No
+Box 4: No
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/using-the-display-method-modifier
+Question: 99
+You are a Dynamics 365 Finance developer. You create an integer variable named totalSales.
+You need to display the value from totalSales in an info statement.
+Which three code segments can you use? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-109
+http://www.justcerts.com
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+Answer: ACD
+Explanation:
+A: int2Str converts an integer to the equivalent string.
+C: any2Str converts an anytype value to a str value. The anytype data type is a placeholder for any
+data type.
+D: Example:
+void MyMethod()
+{
+for (int i = 0; i < 10; i++)
+{
+info(strfmt("i is %1", i));
+}
+}
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-variables-data-
+types
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data-
+primitive#anytype
+Question: 100
+HOTSPOT
+You are the Dynamics 365 Finance Developer.
+You have the following class definition:
+Questions & Answers PDF
+P-110
+http://www.justcerts.com
+You need to create an extension class and wrap the method by using Chain of Command (CoC), if the
+value of the Qty variable is less than 5, the code must cause an exception.
+How should you complete the code segment? To answer, select the appropriate options in the
+answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-111
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-112
+http://www.justcerts.com
+Box 1: final class WebShopOrderVal_Extension
+Box 2: public static void checkQtyValue(int Qty)
+Incorrect Answers:
+Public void …
+If a static method is the target that will be wrapped, the method in the extension must be qualified
+by using the static keyword.
+Int Qty=0
+The method signature in the wrapper method must not include the default value of the parameter.
+Public int
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-
+wrapping-coc
+Questions & Answers PDF
+P-113
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/naming-
+guidelines-extensions
+Question: 101
+HOTSPOT
+You have the following code:
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-114
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: Yes
+Here CashDiscountDP is the name of the secure server method that is tagged with the
+SysEntryPointAttribute attribute.
+Box 2: Yes
+To define a report data provider class
+An
+RDP
+class
+extends
+the
+SRSReportDataProviderBase
+class.
+You
+set
+the
+SRSReportParameterAttribute attribute to the data contract you created for the RDP class.
+Box 3: No
+Instead:
+public void processReport()
+Reference:
+Questions & Answers PDF
+P-115
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/security-privilege-properties
+https://docs.microsoft.com/en-us/dynamicsax-2012/appuser-itpro/how-to-use-a-report-data-
+provider-class-in-a-report
+Question: 102
+DRAG DROP
+You create a Visual Studio project named ProductUpdates.
+You must update data in a table named ProductTable. You must be able to run the code from Visual
+Studio.
+You need to create an X++ class.
+Which five actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+1. Create a runnable class and add it to the ProductUpdates project
+2. Open the new class and add a main method to the class
+3. Write the database manipulation code in the class
+Questions & Answers PDF
+P-116
+http://www.justcerts.com
+4. Set the class as startup object
+5. Build and run the class
+Question: 103
+D18912E1457D5D1DDCBD40AB3BF70D5D
+You are a Dynamics 365 Finance and Operations developer.
+You need to deploy a new report in a development environment.
+From which two locations can you deploy the report? Each correct answer presents a complete
+solution.
+NOTE: Each correct selection is worth one point.
+A. Package deployment
+B. Build project
+C. Application Explorer
+D. Solution Explorer
+E. Build Models options
+Answer: AD
+Explanation:
+A: An AOT package is a deployment and compilation unit of one or more models that can be applied
+to an environment. It includes model metadata, binaries, reports and other associated resources.
+D:
+Questions & Answers PDF
+P-117
+http://www.justcerts.com
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/create-apply-
+deployable-package
+Question: 104
+You are a Dynamics 365 Finance developer.
+You need to create a key performance indicator (KPI) that shows total sales by region.
+Which two objects should you create? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. dimension for region
+B. dimension for total sales
+C. aggregated view for total sales
+D. measure for region
+Questions & Answers PDF
+P-118
+http://www.justcerts.com
+E. measure for total sales
+Answer: AE
+Explanation:
+An aggregate measurement is a model that contains a collection of measures together with their
+corresponding dimensions. Measures are aggregate numbers, such as Total Sales or Number of
+Orders. Dimensions are slicers, such as Product, Vendor, or Customer, that help you analyze the
+measure. For example, the measure of Total Sales isn't useful unless it can be sliced by Product,
+Region, and Customer.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/analytics
+Question: 105
+The warehouse manager at Contoso, Ltd. wants to display a tile in the user interface that will show
+total RAFs
+per hour.
+You need to create a key performance indicator (KPI) that meets these requirements.
+What two components should you create? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. aggregate dimensions
+B. data entity
+C. aggregate measurements
+D. TempDB table
+Answer: A, C
+Explanation:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/model-aggregate-
+data#model-a-kpi-to-show-revenue-per-rental
+Question: 106
+You have a cloud-based Dynamics 365 Finance production environment.
+You need to access the data to create Microsoft Power BI reports for the business.
+What should you use?
+A. aggregate measurements
+B. DirectQuery
+C. Analysis Cubes
+D. Entity store
+Questions & Answers PDF
+P-119
+http://www.justcerts.com
+Answer: D
+Explanation:
+When you have completed modeling the aggregate measurement, you can deploy the aggregate
+measurement and continue with building KPIs and visualizations. You have 2 deployment choices:
+Stage in Entity Store. This option leverages Entity store, the operational data store that enables near
+real-time PowerBI reporting.
+In-memory real-time
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/model-aggregate-
+data
+Question: 107
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+A report uses a synchronous call based on a saleID value. There are long wait times for the report to
+complete printing. You must allow the user to continue to work while the report processes and
+inform the user immediately when the report completes printing.
+You need to implement the correct method calls and behavior.
+Which code segments should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Box 1: element.runAsynch
+Box 2: container
+Questions & Answers PDF
+P-120
+http://www.justcerts.com
+Reference:
+https://devblog.sertanyaman.com/2017/03/14/synchronous-and-asyncronous-operations-in-ax7/
+Question: 108
+You are training a new Dynamics 365 Finance and Operations developer.
+You need to recommend where asynchronous integrations should be used instead of synchronous
+integrations.
+For which scenario should you recommend asynchronous integration?
+A. A retailer requires all new customer data captured at point of sale (POS) terminals through the day
+sent
+back to the system.
+B. A service company needs workers to be able to access just-in-time inventory data from the field by
+using a
+third-party Software as a Service (SaaS) application to ensure they have parts to complete a service.
+C. A retailer wants to ensure gift card balances are communicated back to the system from point of
+sale
+(POS) terminals in near real-time.
+D. A company uses workflow for purchasing approvals, which then sends just-in-time approval
+information to
+a third-party application for approvers to review.
+Answer: A
+Explanation:
+Classic data integration: Asynchronous,
+Classic data integration provides asynchronous and uni-directional data synchronization experience
+between model-driven applications in Dynamics 365 and Dynamics 365 Finance and Operations
+applications. It's an IT-administrator led experience and you must schedule the data sync jobs to run
+on a specific cadence. Classic data integration is suitable for business scenarios that involves bulk
+ingress/egress of data across Dynamics 365 applications.
+Note: Dual-write: Synchronous, Bi-directional.
+Dual-write provides synchronous, bi-directional, near-real time experience between model-driven
+applications in Dynamics 365 and Finance and Operations applications. Data synchronization
+happens with little or no intervention and is triggered by create, update and delete actions on an
+entity. Dual-write is suitable for interactive business scenarios that span across Dynamics 365
+applications.
+Question: 109
+DRAG DROP
+You need to set up a recurring integration to enable file exchanges between Dynamics 365 Finance
+and a third-party system.
+Questions & Answers PDF
+P-121
+http://www.justcerts.com
+In which order should you perform the actions? To answer, move all actions from the list of actions to
+the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+1. Set up a data project –
+2. Create recurring data job –
+3. Link a new application ID to the data recurring job –
+4. Specify whether you are using a file or a data package –
+5. Set up the processing recurrence
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/recurring-
+integrations#create-a-recurring-data-job
+Question: 110
+DRAG DROP
+You are a Dynamics 365 Finance developer.
+You need to configure integration between Dynamics 365 Finance and other tools.
+Which integration types should you use? To answer, drag the appropriate integration types to the
+correct requirement. Each integration type may be used once, more than once, or not at all. You may
+need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-122
+http://www.justcerts.com
+Answer:
+Explanation:
+Box 1: synchronous
+A synchronous pattern is a blocking request and response pattern, where the caller is blocked until
+the callee has finished running and gives a response.
+Box 2: Asynchronous
+An asynchronous pattern is a non-blocking pattern, where the caller submits the request and then
+continues without waiting for a response.
+Box 3: synchronous
+Box 4: Asynchronous
+A typical Batch job.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview
+Question: 111
+Questions & Answers PDF
+P-123
+http://www.justcerts.com
+You are a Dynamics 365 Finance developer.
+You make changes to an existing class.
+You need to compare the code that is in source control with the updated class. In Visual Studio, you
+display
+Team Explorer.
+What are three possible ways to achieve the goal? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+A. In Team Explorer, select Compare with Latest Version.
+B. In Team Explorer, select Compare with Workspace Version.
+C. In Team Explorer, select Compare Files.
+D. Run the tf diff command.
+E. Run the vsdiffmerge command.
+Answer: ABD
+Explanation:
+Example:
+In Team Explorer, right-click FMRental.xml, and select Compare with Latest Version.
+Choose Compare with Latest Version to see how the changes you have made compare to the latest
+version of the file on your Team Foundation Server.
+Choose Compare with Workspace Version to see what changes you have made to the version you
+checked out.
+D: The diff tool of Visual Studio is very good to compare two files.
+Questions & Answers PDF
+P-124
+http://www.justcerts.com
+It compares, and if it is possible, displays differences between two files, files in two folders, or a
+shelveset and a local or a server file.
+Syntax:
+tf diff[erence] itemspec [/version:versionspec] [/type:filetype]
+[/format:format [/ignorespace] [/ignoreeol] [/ignorecase] [/recursive]
+[/options][/noprompt][/login:username,[password]]
+Incorrect Answers:
+E: vsdiffmerge is used for merging.
+Reference:
+https://docs.microsoft.com/en-us/azure/devops/repos/tfvc/difference-command
+Question: 112
+An organization has two million customers that are part of the International customer group.
+Validation must occur when customer records are updated. For all customers where the value of the
+customer group field is international, you must the delivery mode to Air.
+You need to update the customer records.
+Which two segments can you use? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-125
+http://www.justcerts.com
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+E. Option E
+Answer: AE
+Explanation:
+Questions & Answers PDF
+P-126
+http://www.justcerts.com
+Reference:
+https://community.dynamics.com/ax/b/technicaltutorialsformsdynamicsax2012/posts/update-and-
+update-recordset-code-sample-in-ax-2012
+Question: 113
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You need to export data from all products into a data package every day at 2 a.m. You open the Data
+Management workspace.
+How should you complete the process? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-127
+http://www.justcerts.com
+Box 1: Export
+Select the Import or Export (in this case) tile to create a new data project.
+Box 2: Data source
+Enter a valid job name, data source, and entity name.
+Box 3: Data project page
+O the Data project page, select Create recurring data job.
+Box 4: Setup authorization policy
+In the Set up authorization policy tab, enter the application ID that was generated for your
+application, and mark it as enabled.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/recurring-
+integrations
+Question: 114
+DRAG DROP
+You are a Dynamics 365 Finance developer.
+You need configure table caching.
+Which CacheLookup properties should you use? To answer, drag the CacheLookup properties to the
+correct table. Each property may be used once, more than once, or not at all. You may need to drag
+Questions & Answers PDF
+P-128
+http://www.justcerts.com
+the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Parameters: EntireTable
+Transaction: NotInTTS
+Master Data: Found
+Region specific master data: FoundAndEmpty
+https://community.dynamics.com/365/financeandoperations/b/performancetipsandtricks/posts/dy
+namics-365-for-finance-and-operations-table-caching-basic-
+rules#:~:text=Entire%20table%20cache%20size%20determines,365%20for%20Finance%20and%20O
+perations.&text=Each%20AOS%20server%20can%20have%20its%20own%20cache%20settings.
+Question: 115
+HOTSPOT
+You are a Dynamics 365 Finance developer. You create a form.
+You must ensure that only sales managers can view the form.
+You need to set up security for the form.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-129
+http://www.justcerts.com
+Answer:
+Explanation:
+Step 1: Add the form object to the entry point node of a new privilege.
+Your desired security privilege you can either directly set form control permissions or Entry Points.
+For the Entry point method you need first need to add new entry point and set its object type and
+object name properties or for existing ones select desired entry point and click on drop down arrow
+and on controls right click and select new control, and now set its grant and name properties to
+desired control and its access rights.
+Step 2: Add the privilege to a new duty
+You need to assign this privilege in desired security role and security duty.
+Step 3: Add the duty to the security role for sales managers.
+Questions & Answers PDF
+P-130
+http://www.justcerts.com
+Reference:
+https://www.cloudfronts.com/set-form-control-access-via-security-role-in-d365-finance/
+Question: 116
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You need to create a security rule that meets the following requirements:
+Provide the same permissions as HcmWorkerActionHireRead
+Assign the Update level access and the HcmHumanResourceMamager Role
+Which settings should you use? To answer, select the appropriate option in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-131
+http://www.justcerts.com
+Question: 117
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You launch the Performance Timer tool to troubleshoot performance issues with a business process.
+You need to view the results from the tool.
+What does the tool present? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-132
+http://www.justcerts.com
+Box 1: The number of open forms and ..(per second)
+Forms - Forms will show how many forms are currently open, plus the rate at which they opened and
+closed (per second), and a set of counters, such as the total amount of created or closed forms.
+Box 2: The number of open forms and ..(per second)
+This should really be: Services Session provider - This is the total number of sessions created.
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/perf-test/performance-timer
+Question: 118
+DRAG DROP
+You need to map the Dynamics 365 Finance components into the standard models.
+Which component belongs to which model? To answer, drag the appropriate models to the correct
+components. Each model may be used once, more than once, or not at all. You may need to drag the
+split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-133
+http://www.justcerts.com
+Answer:
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/application-stack-
+server-architecture
+Question: 119
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution. Determine whether the solution meets the stated goals. Some
+question sets might have more than one correct solution, while others might not have a correct
+solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are developing a form for Dynamics 365 Finance.
+You need to add a button that allows users to run a report.
+Solution: Create a command button and link the button to the report by using the button's object
+property.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Questions & Answers PDF
+P-134
+http://www.justcerts.com
+Explanation:
+You would need to use the on-click property of the command button.
+Reference:
+https://support.microsoft.com/en-gb/office/use-a-command-button-to-start-an-action-or-a-series-
+of-actions-c7bf2827-2f3e-42b8-83d6-6c4f0de78990
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/action-
+controls
+Question: 120
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You must extend the class SalesLineType and add a new method that returns the day of week for the
+system’s current date as an integer value.
+You need to create a class that extends SalesLineType and adds the new method.
+Solution: You create the following code:
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Questions & Answers PDF
+P-135
+http://www.justcerts.com
+Question: 121
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You must extend the class SalesLineType and add a new method that returns the day of week for the
+system’s current date as an integer value.
+You need to create a class that extends SalesLineType and adds the new method.
+Solution: You create the following code:
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 122
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You must extend the class SalesLineType and add a new method that returns the day of week for the
+system’s current date as an integer value.
+You need to create a class that extends SalesLineType and adds the new method.
+Questions & Answers PDF
+P-136
+http://www.justcerts.com
+Solution: You create the following code:
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 123
+You are a Dynamics 365 Finance developer. You create a key performance indicator (KPI) that will
+enable users to be able to see the total sales per region. You create a tile named SalesRegion and link
+the KPI to the tile.
+You need to ensure that users can view this tile on a form in the user interface.
+What should you do?
+A. Create an extension of the form that will contain the new tile and KPI. Add the tile to the extended
+form.
+B. Open the form that will contain the new tile. Add the tile to the form.
+C. Create a new workspace. Add the KPI to the workspace from the user interface.
+Answer: C
+Explanation:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/workspace-
+form-pattern
+Question: 124
+You are training a new Dynamics 365 Finance developer.
+Questions & Answers PDF
+P-137
+http://www.justcerts.com
+You need to recommend where asynchronous integrations should be used instead of synchronous
+integrations.
+For which scenario should you recommend asynchronous integration?
+A. A warehouse wants to track movement of all inventory from scanners to the system.
+B. A retailer wants to ensure gift card balances are communicated back to the system from point of
+sale (POS) terminals in near real-time.
+C. A company uses an on-premises inventory management system that needs to receive sales order
+data every hour throughout the day.
+D. A service company needs workers to be able to access just-in-time inventory data from the field by
+using a third-party Software as a Service (SaaS) application to ensure they have parts to complete a
+service.
+Answer: C
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview
+Question: 125
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You have the following entities.
+You must create the required fields and relationships in the staging tables.
+You need to develop a composite entity that uses the OrderHeader and OrderLine entities.
+Which object should you use for each action? To answer, select the appropriate options in the answer
+area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-138
+http://www.justcerts.com
+Answer:
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-
+composite-data-entities
+Questions & Answers PDF
+P-139
+http://www.justcerts.com
+Question: 126
+HOTSPOT
+A company has a cloud-based Dynamics 365 Finance environment and uses an e-commerce website
+for retail operations. The website has business to business (B2B) capabilities. The company uses a
+middleware integration tool to process data.
+You must create a batch job to automate some operations. The batch job must be able to process
+several thousand transactions in each run.
+You need to configure the environment.
+Which tools should you use? To answer, drag the appropriate tools to the correct requirements. Each
+tool may be used once, more than once, or not at all. You may need to drag the split bar between
+panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/recurring-
+Questions & Answers PDF
+P-140
+http://www.justcerts.com
+integrations
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-
+management-api
+Question: 127
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You are adding a new field to the SalesTable form.
+You must use an extension to add a status field onto the form.
+You need to create the extension in the Application Object Tree (AOT) and add the extension to the
+demoExtensions model.
+Solution: Navigate to the Visual Studio user interface forms extensions section for the SalesTable
+form and create an extension.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: A
+Explanation:
+Reference:
+https://stoneridgesoftware.com/how-to-extend-sales-order-update-functionality-to-custom-fields-
+in-d365-finance-and-operations/
+Question: 128
+You are a Dynamics 365 Finance developer.
+You need to create an extension class.
+Which action should you perform?
+A. Decorate the class with the ExtensionOf attribute.
+B. Add the class buffer as the first parameter.
+C. Mark the class as public.
+D. Mark the class as private.
+Questions & Answers PDF
+P-141
+http://www.justcerts.com
+Answer: A
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/class-
+extensions
+Question: 129
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You have an enumeration named truckStatus that has the following statuses:
+Empty
+Loaded
+Completed
+You have the following code:
+You need to extend this enumeration and add the following statuses to the enumeration:
+Quarantine, InTransit. You must then modify code that validates the switch statement.
+Solution: Add a post handler to the method that checks the enumeration and logic for your new
+enumeration values using a range comparison for your new values.
+Questions & Answers PDF
+P-142
+http://www.justcerts.com
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 130
+HOTSPOT
+A company requires a change to one of the base Microsoft SQL Server Reporting Services (SSRS)
+reports. The report must include a new field that automatically filters the report based on the user
+who opens the report.
+You need to add the new field as specified.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-143
+http://www.justcerts.com
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/customize-app-
+suite-reports-with-extensions
+https://community.dynamics.com/ax/b/dynamics101trainingcenterax/posts/developing-a-ssrs-
+report-using-the-report-data-provider-in-microsoft-dynamics-ax-2012
+Question: 131
+You create a bring your own database (BYOD) entity that includes four tables.
+You need to configure change tracking for specific fields in the entity.
+Which option should you enable?
+A. custom query
+B. entire entity
+C. entity export
+D. primary table
+Answer: A
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/entity-change-
+track
+Question: 132
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+You create a new form in a project.
+You need to display tabs in a vertical alignment.
+Solution: Apply the Table of Contents pattern.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Questions & Answers PDF
+P-144
+http://www.justcerts.com
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/table-of-
+contents-form-pattern
+Question: 133
+You are training a new Dynamics 365 Finance developer.
+You need to recommend where asynchronous integrations should be used instead of synchronous
+integrations.
+For which scenario should you recommend asynchronous integration?
+A. A warehouse wants to track movement of all inventory from scanners to the system.
+B. A retailer wants to ensure gift card balances are communicated back to the system from point of
+sale (POS) terminals in near real-time.
+C. A retailer requires all new customer data captured at point of sale (POS) terminals through the day
+sent back to the system.
+D. When products are updated in Finance and Operations, a third-party application that contains the
+same product information needs to also be updated in near real-time.
+Answer: C
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-
+overview#synchronous-vs-asynchronous-integration-patterns
+Question: 134
+You use the performance timer to monitor and optimize Dynamics 365 performance.
+You need to view information about how many users are currently using the application.
+Which performance counter should you use?
+A. Services Session Provider
+B. Web Client Session
+C. Forms
+D. GC
+Answer: B
+Explanation:
+Reference:
+Questions & Answers PDF
+P-145
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/perf-test/performance-timer
+Question: 135
+DRAG DROP
+A company uses Dynamics 365 Supply Chain Management.
+You need to monitor system performance.
+Which tool should you use? To answer, drag the appropriate tools to the correct requirements. Each
+tool may be used once, more than once, or not at all. You may need to drag the split bar between
+panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/lifecycle-
+services/monitoring-diagnostics
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/lifecycle-
+Questions & Answers PDF
+P-146
+http://www.justcerts.com
+services/performancetroubleshooting
+Question: 136
+You are a Dynamics 365 Finance developer. You make changes to an existing custom class.
+The code comparison tool shows version conflicts between your version and the latest checked-in
+version of the custom class.
+In Visual Studio, you open the Source Control Explorer. You locate the latest changeset for the class
+and you open the changeset in Team Explorer.
+You need to compare the latest code that is in source control with the code that you created.
+Which option should you use?
+A. Compare with Workspace Version
+B. Compare with Previous Version
+C. View History
+D. Compare with Latest Version
+Answer: D
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/azure/devops/repos/tfvc/compare-files?view=azure-devops
+Question: 137
+DRAG DROP
+A company implements Dynamics 365 finance and operations apps.
+You are developing code to consume OData service endpoints. You complete the application
+registration process and gather the details required to create a C# console application.
+You need to ensure that the console application interacts with Dynamics 365 Finance OData services.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Questions & Answers PDF
+P-147
+http://www.justcerts.com
+Answer:
+Explanation:
+Step 1: Add the OData v4 client code generator
+Install OData Client Code Generator
+Step 2: Add the custom OData service endpoints to the ODataClient list
+After you downloaded, installed the OData V4 Client Code Generator and restart the Visual Studio
+you will be able to find and add ‘OData Client’ item into our project.
+Step 3: Generate proxy classes
+Step 4: Point the MetaDataDocumentURI variable top the Dynamics 365 Finance instance
+You need to set MetaDataDocumentURI, which is generated by the OData Code Generator.
+Reference:
+https://devblogs.microsoft.com/odata/tutorial-sample-how-to-use-odata-client-code-generator-to-
+generate-client-side-proxy-class/
+Questions & Answers PDF
+P-148
+http://www.justcerts.com
+https://www.netwoven.com/2018/05/29/how-to-create-client-side-odata-proxy-dll-for-microsoft-
+dynamics-365-for-finance-and-operations-ax/
+Question: 138
+HOTSPOT
+A company is implementing Dynamics 365 Finance. Vendors receive a risk rating that is determined
+by their on-time delivery performance as well as their credit rating.
+You need to implement the following risk rating functionality:
+The risk rating must accompany the credit rating when the credit rating is used.
+The risk rating must be able to be used in other areas of the solution to determine processing
+outcomes.
+The risk rating must consist of the following values:
+1 = Good
+2 = Medium
+3 = Risky
+The risk rating must be displayed in the Miscellaneous Details tab below the Credit Rating and Credit
+Limit fields in the Vendor form.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-149
+http://www.justcerts.com
+Answer:
+Explanation:
+Questions & Answers PDF
+P-150
+http://www.justcerts.com
+Box 1: Create a new enum base data type.
+An enum is a list of literals.
+Box 2: Create a table extension
+After base enums and EDTs are created, they are usually added to a table to enable data capture.
+Box 3: Use a field group
+Field and Field Groups is the most common data entry subpattern and uses a dynamic number of
+columns to present multiple fields or groups of fields.
+The group controls within this pattern can be used either to group fields under a label or to bind to a
+table field group.
+Reference:
+https://docs.microsoft.com/en-us/learn/modules/build-edt-enums-finance-operations/
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/fields-field-
+groups-subpattern
+Question: 139
+You are a Dynamics 365 Finance developer. You have the following Extended Data Types (EDTs):
+Questions & Answers PDF
+P-151
+http://www.justcerts.com
+You plan to modify the EDT properties by using an extension.
+You need to determine which operations can be performed.
+Which operation is possible?
+A. Create an extension for AccountBase and decrease the field size.
+B. Create a derived EDT for AccountBase and increase the field size.
+C. Create an extension for Accountld and increase the field size.
+D. Create an extension for AccountBase and modify the Form Help property.
+Answer: D
+Explanation:
+Question: 140
+You create a new class.
+Class compilation must fail if a specific method in the source code is called.
+You need to mark the class with the appropriate attribute.
+Which attribute should you use?
+A. SysAppSecurityAttribute
+B. SysTestCategory
+C. SysObsoleteAttribute
+D. SysAttribute
+Answer: C
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamicsax-2012/developer/overview-of-attribute-classes
+Question: 141
+You have a cloud-based Dynamics 365 Finance production environment.
+Questions & Answers PDF
+P-152
+http://www.justcerts.com
+You need to access the data to create Microsoft Power BI reports for the business.
+What should you use?
+A. Power Bl embedded
+B. views
+C. aggregate dimensions
+D. data entities
+Answer: A
+Explanation:
+Question: 142
+A company uses Dynamics 365 Finance.
+You need to migrate all custom report artifacts from a development environment to a cloud-hosted
+Tier-1 test environment that has Visual Studio installed.
+Which two actions should you perform? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+A. Apply a deployment package
+B. Export the project as an axppfile
+C. Create a deployment package
+D. Import the project into a cloud-hosted environment from an axpp file and ensure that the
+Overwrite Elements option is selected
+Answer: BD
+Explanation:
+Reference:
+https://community.dynamics.com/365/financeandoperations/b/howtodynamics365/posts/how-to-
+import-and-export-project-in-dynamics-365
+Question: 143
+DRAG DROP
+A company implements Dynamics 365 Finance and Dynamics 365 Supply Chain Management.
+Customers place orders from the company website store or through sales representatives.
+You create a Power Platform app to manage sales quotes for sales representatives who do not have
+direct access to the Finance and Supply Chain Management environment. The app must meet the
+Questions & Answers PDF
+P-153
+http://www.justcerts.com
+following requirements:
+Sales representatives must be able to create new customers.
+Ensure that only approved products can be sold.
+Be available when the sales representatives do not have internet access.
+Web sales are imported nightly.
+You need to determine a strategy to integrate apps.
+What should you use? To answer, drag the appropriate options to the correct app features. Each
+option may be used once, more than once, or not at all. You may need to drag the split bar between
+panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Reference:
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-
+write/dual-write-overview
+Questions & Answers PDF
+P-154
+http://www.justcerts.com
+https://docs.microsoft.com/en-us/powerapps/developer/data-platform/virtual-entities/get-started-
+ve
+https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-
+composite-data-entities
+Question: 144
+HOTSPOT
+A company plans to migrate purchase orders from an older system into Dynamics 365 Finance.
+You need to generate field mapping between the source and the target data structures.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-155
+http://www.justcerts.com
+Question: 145
+DRAG DROP
+A company uses Dynamics 365 Finance.
+A user is unable to access the new Customer Credit Limit report.
+You need to configure security for the report.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-156
+http://www.justcerts.com
+Question: 146
+An error message displays when a user tries to save an outgoing electronic reporting document. You
+need to ensure that the document format supports electronic reporting. Which three formats can
+you use? Each correct answer presents a complete solution NOTE: Each correct selection is worth
+one point.
+A. OPENXML
+B. XML
+C. JSON
+D. Microsoft Excel workbook
+E. Microsoft Word document
+Answer: B, C, E
+Explanation:
+Question: 147
+A company uses Dynamics 365 Finance.
+You ate performing a code review for several segments of code that use the Boolean data type.
+You need to validate the segments for the correct X++ structure.
+Which two code statements will compile? Each correct answer presents a complete solution.
+NOTE: Each coned selection a worth one point.
+A. boolean exprValue; exprvelue = (8*6 == 48) ? 1:0;
+B. boolean exprVelue - (8*6 -- '48') ? false:true;
+C. boolean exprValue . (8*6 == '4') ? Yes:No;
+D. boolean exprValue; exprValue • (8*6 == 48);
+Answer: A, D
+Explanation:
+Question: 148
+A company uses Dynamics 365 Finance.
+There are performance issues with the sales order list page and Invoicing process.
+Questions & Answers PDF
+P-157
+http://www.justcerts.com
+You need to diagnose the issues by using the Performance timer.
+Which two processes can the Performance timer monitor? Each correct answer presents a complete
+solution
+NOTE: Each correct selection is worth one point.
+A. the longest-running SQL statement
+B. the X ++ process call stack
+C. the metadata of a web session
+D. the time consumed by a client and a server
+Answer: A, D
+Explanation:
+Question: 149
+DRAG DROP
+You need to integrate Dynamics $65 Finance win the following applications.
+Which integration patterns should you use? To answer, drag the appropriate patterns to the correct
+applications. Each pattern may be used once, more than once, or not at all. You may need to drag the
+split bar between panes or scroll to view content. NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 150
+DRAG DROP
+A company uses Dynamics 365 finance.
+The company wants to create test cases by using the SysTest framework.
+You need to select the appropriate TestTransactionMode option for each requirement
+Which options should you use? To answer, drag the appropriate options to the correct requirements.
+Each option may be used once, more than once, or not at all. You may need to drag the split bar
+Questions & Answers PDF
+P-158
+http://www.justcerts.com
+between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 151
+You are using the Metadata search tool in Visual Studio.
+You need to select the appropriate query string for various scenarios.
+Which query string should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer: see the
+answers in
+explanation.
+Explanation:
+Answer is as below.
+Question: 152
+DRAG DROP
+You are creating a new class and adding methods to the class.
+You need to control extensibility capabilities of some of the methods in the class.
+Which attribute should you use? To answer, drag the appropriate attributes to the correct
+requirements. Each attribute may be used once, more than once, or not at all. You may need to drag
+the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Questions & Answers PDF
+P-159
+http://www.justcerts.com
+Answer:
+Explanation:
+Question: 153
+DRAG DROP
+A company uses Dynamics 365 Supply Chain Management.
+You are developing multiple integrations.
+You need to select the appropriate integration models for the integrations.
+Which integration model should you select? To answer, drag the appropriate data integration models
+to the correct requirements. Each data integration model may be used once, more than once, or not
+at all. You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 154
+DRAG DROP
+A company uses Dynamics 365 Finance.
+You create the following tables.
+Questions & Answers PDF
+P-160
+http://www.justcerts.com
+You need to configure the system to meet the requirements.
+Which delete actions should you use? To answer, drag the appropriate delete action types to the
+correct scenarios. Each delete action may be used once, more than once, or not at all. You may need
+to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 155
+You develop apps for Dynamics 365 Supply Cham Management.
+You need to track changes only for sales header information by using data entities.
+Which change tracking option should you use?
+A. Enable primary table
+B. Disable change tracking
+C. Enable entire entity
+D. Enable custom query
+Answer: D
+Explanation:
+Question: 156
+DRAG DROP
+A company uses Dynamics 365 Finance.
+You implement the unit rest framework. You must automate the testing for previously developed
+functionality.
+You need to create unit tests in visual Studio.
+Which five actions should you perform in sequence? to answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Questions & Answers PDF
+P-161
+http://www.justcerts.com
+Answer:
+Explanation:
+Question: 157
+A developer submits code for a quality assurance review. Several lines of code use the var data type.
+You need to validate the segments tor the correct X++structure.
+Which code statement will pass validation?
+A. var var1 = systemDateGet (); var1 = var1 ? today(); ''No today'';
+B. var var1 = true ? 10:''10''
+C. var var1 = true; var1 = true ? 10:falase;
+D. var var1 = (var1 >= false) ? true :10;
+Answer: A
+Explanation:
+Question: 158
+You have a table in which multiple properties must be changed. Multiple table properties are locked
+down at the base table and must not be overwritten.
+You need to modify the table properties by extending the table.
+Which table property can you populate in a table extension by using the property sheet?
+A. Created by
+B. Table group
+C. Configuration key
+D. Cache lookup
+Answer: A
+Explanation:
+Question: 159
+You are a Dynamics 365 Finance developer. You have the following Extended Data Types (EDTs):
+Questions & Answers PDF
+P-162
+http://www.justcerts.com
+You plan to modify the properties of the EDTs by using an extension. You need to determine which
+operations can be performed. Which operation is possible?
+A. Create art extension for Accountid and decrease the field size.
+B. Create an extension for AccountBase and modify the Form Help property.
+C. Create a derived EDT for Accountid and increase the field size.
+D. Create a derived EOT for AccountBase and increase the field size.
+Answer: B
+Explanation:
+Question: 160
+DRAG DROP
+A company uses Dynamics 365 Finance.
+You must create two data entities:
+• The first entity must allow access to customer groups by using OOata.
+• The second entity must be able to bulk export customer data by using a batch process.
+You need to enable the properties for each entity you create.
+Which properties should you enable? To answer, drag the appropriate properties to the correct
+requirements. Each property may be used once, more than once, or not at all. You may need to drag
+the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 161
+A company uses Dynamics 365 Finance.
+Two processes attempt to update the same customer record at the same time. One of the updates
+fails.
+You need to resolve the issue by overriding the table concurrency model.
+Which Select statement should you use?
+A. select firstonly optimisticLock custTable where custTable.AccountNum -- "©eoeei'j
+Questions & Answers PDF
+P-163
+http://www.justcerts.com
+B. select flrstonly forupdate CustTable where CustTable.AccountNum '000001*;
+C. select firstonly pessimisticlock custTable where CustTable. AccountNum -- '000001*;
+D. select firstonly
+firstFest
+custTable where custTable.AccountNum --
+'000001';
+Answer: C
+Explanation:
+Question: 162
+DRAG DROP
+A company uses Dynamics 365 Finance.
+You must use QueryBuilder classes to implement a query that loops through all customers for whom
+the customer group equals EXT. You need to implement the query. You declare and initialize a query
+Object.
+You need to run the query.
+in which order should you perform the actions? To answer, move all actions from the list of actions to
+the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Question: 163
+A company uses Dynamics 365 Finance.
+You implement an extension of a method named calc in Class
+A. The calc method:
+• Accepts an integer as an input parameter.
+•
+Returns an integer as an output parameter.
+You must implement an extension to:
+•
+Extend the calc method.
+•
+Prevent the standard code from running if the value of the input parameter is greater than 10-
+You need to implement the correct solution. Which code segment should you use?
+A)
+B)
+Questions & Answers PDF
+P-164
+http://www.justcerts.com
+C)
+D)
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+Answer: C
+Explanation:
+Question: 164
+A company uses Dynamics 365 Finance.
+You have an entity named Vend Vend orV2 Entity. You add a new column to the entity. You need to
+ensure that the new column is available in the entity (or data transfer activity. Which two actions
+should you perform? Each correct answer presents part of the solution. NOTE; Each correct selection
+is worth one point.
+A. Select the Modify target mapping button on the Entity list page.
+B. Select the Generate mapping button on the Mapping details form.
+C. Select the Entity structure button on the Entity page.
+D. Select the Validate button on the Entity list page.
+Answer: B, D
+Explanation:
+Question: 165
+HOTSPOT
+You are a Dynamics 365 Finance developer.
+You have the following source control branches:
+Questions & Answers PDF
+P-165
+http://www.justcerts.com
+You need to move the list of changesets from the development environment to the test
+environment.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 166
+HOTSPOT
+A company wants to Integrate Dynamics 365 Finance with third-party applications.
+You need to select integration patterns for various scenarios.
+Which integration patterns should you use? To answer, select the appropriate options In the answer
+area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-166
+http://www.justcerts.com
+Question: 167
+HOTSPOT
+You are a Dynamics 365 Finance developer. You have The following code:
+Which values does the info() method return? To answer, select the appropriate option in the answer
+area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 168
+HOTSPOT
+Questions & Answers PDF
+P-167
+http://www.justcerts.com
+You are implementing record-level security by using Extensible Data Security (XDS) in Dynamics 365
+Finance.
+Users must be permitted to view sales orders only from customers they manage.
+You need to configure the CustGroup form.
+Which options should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 169
+You are adding a new field to the SalesTable form.
+You must use an extension to add a status field onto the form.
+You need to create the extension in the Application Object Tree (AOT) and add the extension to the
+demo Extensions model.
+Solution: Navigate to the user interface forms node for the SalesTable form and modify the form.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 170
+HOTSPOT
+You develop a customization for Dynamics 365 Supply Chain Management.
+You need to optimize performance for this customization.
+Which concurrency control options should you implement? To answer, select the appropriate options
+Questions & Answers PDF
+P-168
+http://www.justcerts.com
+in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Pessimestic and Optimistic
+Note: This question is part of a series of questions that present the same scenario. Each question in
+the series contains a unique solution that might meet the stated goals. Some question sets might
+have more than one correct solution, while others might not have a correct solution.
+After you answer a question in this section, you will NOT be able to return to it. As a result, these
+questions will not appear in the review screen.
+A company uses Dynamics 365 finance and operations apps.
+You have a custom enumeration named CarType. The enumeration has the following elements:
+Sedan, SUV.
+You must extend CarType and add a new element named MUV to CarType.
+You need to develop a solution that meets the requirements.
+Solution: Set the is Extensible property to false for the CarType enumeration. Create a new
+enumeration to add the MUV element.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 171
+You create an extension of ProjTable.
+You need to configure the extension.
+Which three table properties can you modify in the extension? Each correct answer presents a
+complete solution.
+NOTE; Each correct selection is worth one point.
+A. Label
+Questions & Answers PDF
+P-169
+http://www.justcerts.com
+B. Preview Part Ref
+C. Form Ref
+D. Modified Date Time
+E. TitleField!
+Answer: B, C, D
+Explanation:
+Question: 172
+DRAG DROP
+A banking company is creating custom functionality to consolidate and post financial transactions.
+You need to create menu items for the following business processes:
+• Process1 - Automatically check new transactions against validation rules every hour.
+• Process2 - Manually review and correct transactions that have errors. No preprocessing is done.
+• Process3 - Export transactions to another system when they successfully post.
+You need to select the menu item type for each process.
+Which menu item types should you use? To answer, drag the appropriate menu item types to the
+correct processes. Each menu item type may be used once, more than once, or not at all. You may
+need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 173
+DRAG DROP
+A company has a cloud-based installation of Dynamics 365 Finance. The company also has Dynamics
+365 Sales and Customer Service systems.
+The company implements an analytical reports solution.
+You need to select the applicable storage feature for each requirement.
+Which storage feature should you use to meet each requirement? To answer, drag the appropriate
+storage options to the correct requirements. Each storage option may be used once, more than once,
+or not at all. You may need to drag the split bar between panes or scroll to view content.
+Questions & Answers PDF
+P-170
+http://www.justcerts.com
+Answer:
+Explanation:
+Question: 174
+HOTSPOT
+A company uses Dynamics 365 Finance and Dynamics 365 Supply Chain Management. The company
+wants to use new functionality that relates to purchase requisitions.
+You need to promote the new functionality to a test environment.
+What should you do? To answer select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+Answer:
+Explanation:
+Question: 175
+Questions & Answers PDF
+P-171
+http://www.justcerts.com
+DRAG DROP
+A company uses Dynamics 365 Finance.
+You create a new extension for a standard table.
+You need to add a new method in the extension.
+Which five actions should you perform in sequence? To answer, move the appropriate actions from
+the list of actions to the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Question: 176
+DRAG DROP
+You create a Power Apps app to display customer feedback.
+You need to submit and display customer feedback for each sales order.
+In which order should you perform the actions? To answer, move all actions from the list of actions to
+the answer area and arrange them in the correct order.
+Answer:
+Explanation:
+Questions & Answers PDF
+P-172
+http://www.justcerts.com
+Question: 177
+A company uses Dynamics 365 Finance. You are customizing elements for the extended data types
+(EDTs) shown in the following table.
+You have a Table named WorkCalendar. The table has a column named BasicCalendarlD that uses the
+BasicCalendariD EDT. You need to increase the length of the column by using an extension. Solution:
+Create a derived EDT for CalendarName. Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Question: 178
+A company uses Dynamics 365 Finance. You are customizing elements for the extended data types
+(EDTs) shown in the following table.
+You have a Table named WorkCalendar. The table has a column named BasicCalendarlD that uses the
+BasicCalendariD EDT. You need to increase the length of the column by using an extension.
+Solution: Create an extension for CalendarlD.
+Does the solution meet the goal?
+A. Yes
+B. No
+Questions & Answers PDF
+P-173
+http://www.justcerts.com
+Answer: A
+Explanation:
+Question: 179
+A company uses Dynamics 365 Finance. You are customizing elements for the extended data types
+(EDTs) shown in the following table.
+You have a Table named WorkCalendar. The table has a column named BasicCalendarlD that uses the
+BasicCalendariD EDT. You need to increase the length of the column by using an extension.
+Solution: Create a derived EDT for BasicCalendarlD.
+Does the solution meet the goal?
+A. Yes
+B. No
+Answer: B
+Explanation:
+Questions & Answers PDF
+P-174
+http://www.justcerts.com
+Thank You for Purchasing MB-500 PDF
+[Offer] Improve Your Exam
+Preparation with our Practice
+Exam Software
+Use Coupon “20OFF” for special 20% discount on the purchase of
+Practice Test Software. Practice Exam Software helps you validate
+your preparation in a simulated exam environment.
+Download Free Practice Test Demo from our site:
+http://www.justcerts.com/microsoft/MB-500.html

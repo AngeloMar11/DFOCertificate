@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D365 Cert Academy - Domain Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .node-connector {
+            background: repeating-linear-gradient(to bottom, #cbd5e1 0px, #cbd5e1 4px, transparent 4px, transparent 8px);
+        }
+        .node-connector-active {
+            background: #005e27;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-sm shadow-blue-900/5 docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-600">arrow_back</span>
+</button>
+<h1 class="font-plus-jakarta-sans font-bold text-xl font-extrabold text-blue-900 dark:text-blue-100">Dominio 1: Core</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center mr-8">
+<span class="text-slate-600 dark:text-slate-400 font-be-vietnam-pro text-sm hover:bg-slate-100 transition-colors px-3 py-1 rounded-lg cursor-pointer">Dashboard</span>
+<span class="text-blue-700 dark:text-blue-400 font-bold font-be-vietnam-pro text-sm px-3 py-1 rounded-lg cursor-pointer">Courses</span>
+<span class="text-slate-600 dark:text-slate-400 font-be-vietnam-pro text-sm hover:bg-slate-100 transition-colors px-3 py-1 rounded-lg cursor-pointer">AI Tutor</span>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-blue-700">stars</span>
+<span class="material-symbols-outlined text-blue-700">local_fire_department</span>
+<span class="material-symbols-outlined text-blue-700">favorite</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20 ml-2">
+<img alt="User Profile Avatar" data-alt="close-up portrait of a professional man with a friendly expression in a brightly lit modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBzeuJKnuS-7n2jShL05Ug-dSiQQExhSxlFCRfbAtDwlJhuSud2kJirYi2Ndf-m54eX7q1265YRgNDNtFA_se31YEeQ33oKa59D35dUaOzAd8RDv9A4DYtmo3P78DDdcXi_Z9q89EajU1Y367J4YM5D2OcQXM9VTrblRygVAc56jADdHoyfTJftmq-1Occp5VTt2MAwHZPyq-ITAbxvN7IrrIWYwoxWMZV3zJK6jeo4eBF8dQSi_zjto8KeA49QtZ4fy_B79sQVCdf"/>
+</div>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 py-8 md:flex gap-12">
+<!-- Left Side: Hero & Progress -->
+<div class="md:w-5/12 mb-12 md:mb-0">
+<div class="sticky top-24 space-y-8">
+<!-- Hero Banner Card -->
+<div class="relative overflow-hidden rounded-[2rem] p-8 h-64 flex flex-col justify-end shadow-2xl shadow-primary/10">
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-container to-blue-800"></div>
+<!-- Decorative patterns -->
+<div class="absolute -right-8 -top-8 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-4 top-1/2 w-24 h-24 bg-secondary-container/20 rounded-full blur-xl"></div>
+<div class="relative z-10">
+<span class="bg-white/20 backdrop-blur-md text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4 inline-block">MB-500 Certification</span>
+<h2 class="font-headline text-3xl font-extrabold text-white leading-tight">Mastering the Core Architecture</h2>
+</div>
+</div>
+<!-- Progress Ring Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 flex items-center justify-between shadow-sm">
+<div class="space-y-2">
+<h3 class="font-headline text-xl font-bold text-on-surface">Your Progress</h3>
+<p class="text-on-surface-variant text-sm font-medium">Almost there! Just 2 lessons left to complete this domain.</p>
+<div class="flex gap-2 pt-2">
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-xs font-bold">+150 XP Today</span>
+</div>
+</div>
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="50.24" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="text-xl font-black text-on-surface">80%</span>
+</div>
+</div>
+</div>
+<!-- Motivational CTA -->
+<div class="bg-secondary-container/10 border-2 border-secondary-container/20 rounded-2xl p-6">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-secondary-container p-2 rounded-xl">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<h4 class="font-bold text-on-secondary-container">Domain Milestone</h4>
+</div>
+<p class="text-sm text-on-secondary-fixed-variant leading-relaxed">Complete the next node to unlock the **Advanced Security Badge** and 50 bonus crystals!</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Vertical Lesson Path -->
+<div class="md:w-7/12 flex flex-col items-center">
+<!-- Path Node 1: Completed -->
+<div class="relative flex flex-col items-center w-full group">
+<div class="w-1 bg-tertiary h-12 absolute -top-12"></div>
+<div class="z-10 flex flex-col items-center">
+<div class="w-20 h-20 bg-tertiary rounded-full flex items-center justify-center shadow-lg shadow-tertiary/20 transform transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white text-3xl font-bold">check</span>
+</div>
+<div class="mt-4 text-center">
+<span class="font-headline font-bold text-on-surface">Introducción</span>
+<div class="flex items-center justify-center gap-1 text-[10px] text-tertiary font-bold uppercase tracking-tighter">
+<span>Completed</span>
+</div>
+</div>
+</div>
+<div class="w-1 bg-tertiary h-16 my-2"></div>
+</div>
+<!-- Path Node 2: Completed -->
+<div class="relative flex flex-col items-center w-full group">
+<div class="z-10 flex flex-col items-center translate-x-12">
+<div class="w-20 h-20 bg-tertiary rounded-full flex items-center justify-center shadow-lg shadow-tertiary/20 transform transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white text-3xl font-bold">check</span>
+</div>
+<div class="mt-4 text-center">
+<span class="font-headline font-bold text-on-surface">Arquitectura</span>
+<div class="flex items-center justify-center gap-1 text-[10px] text-tertiary font-bold uppercase tracking-tighter">
+<span>Completed</span>
+</div>
+</div>
+</div>
+<!-- Curved path effect via absolute divs or SVG path could be used, but keeping it clean with simple vertical for reliability -->
+<div class="w-1 bg-tertiary h-16 my-2"></div>
+</div>
+<!-- Path Node 3: Current (Active) -->
+<div class="relative flex flex-col items-center w-full">
+<div class="z-10 flex flex-col items-center -translate-x-10">
+<div class="relative">
+<div class="absolute inset-0 bg-primary/20 rounded-full animate-ping scale-125"></div>
+<div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-xl shadow-primary/30 relative border-4 border-white">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<span class="font-headline font-extrabold text-primary text-lg">Modelado de Datos</span>
+<div class="flex flex-col items-center">
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-black uppercase mt-1">Current Lesson</div>
+<button class="mt-4 bg-primary text-white px-6 py-2 rounded-xl font-bold text-sm shadow-md active:translate-y-0.5 transition-all">Start Now</button>
+</div>
+</div>
+</div>
+<div class="w-1 node-connector h-20 my-2"></div>
+</div>
+<!-- Path Node 4: Locked -->
+<div class="relative flex flex-col items-center w-full group opacity-60">
+<div class="z-10 flex flex-col items-center translate-x-8">
+<div class="w-20 h-20 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center shadow-inner border-4 border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-slate-500" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div class="mt-4 text-center">
+<span class="font-headline font-bold text-slate-500">X++ Basics</span>
+</div>
+</div>
+<div class="w-1 node-connector h-16 my-2"></div>
+</div>
+<!-- Path Node 5: Locked -->
+<div class="relative flex flex-col items-center w-full group opacity-40">
+<div class="z-10 flex flex-col items-center">
+<div class="w-20 h-20 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center shadow-inner border-4 border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-slate-500" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div class="mt-4 text-center">
+<span class="font-headline font-bold text-slate-500">Seguridad</span>
+</div>
+</div>
+</div>
+<!-- Bottom Spacer for path -->
+<div class="h-32 w-full"></div>
+</div>
+</main>
+<!-- BottomNavBar Shell (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl md:hidden border-t border-slate-100 dark:border-slate-800 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">home</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200 rounded-2xl px-5 py-2 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold mt-1">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold mt-1">AI</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold mt-1">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-be-vietnam-pro text-[10px] uppercase tracking-wider font-bold mt-1">Me</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "d1",
+    "name": "Plan, Arquitectura y Diseño de Soluciones",
+    "weight": "10-15%",
+    "color": "#2563EB",
+    "lessonCount": 5
+  },
+  {
+    "id": "d2",
+    "name": "Aplicar Herramientas de Desarrollo",
+    "weight": "10-15%",
+    "color": "#D97706",
+    "lessonCount": 0
+  },
+  {
+    "id": "d3",
+    "name": "Diseñar y Desarrollar Elementos AOT",
+    "weight": "20-25%",
+    "color": "#059669",
+    "lessonCount": 0
+  },
+  {
+    "id": "d4",
+    "name": "Desarrollar y Probar Código",
+    "weight": "20-25%",
+    "color": "#7C3AED",
+    "lessonCount": 0
+  },
+  {
+    "id": "d5",
+    "name": "Implementar y Administrar Soluciones",
+    "weight": "25-30%",
+    "color": "#DC2626",
+    "lessonCount": 0
+  }
+]

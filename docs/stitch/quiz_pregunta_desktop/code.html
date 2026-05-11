@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D365 Cert Academy - Quiz</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8f9ff;
+            color: #0b1c30;
+        }
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr 320px;
+            gap: 2rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- Top Navigation (Shared Component Context) -->
+<header class="bg-white/70 backdrop-blur-md sticky top-0 z-50 shadow-sm shadow-blue-900/5 px-6 py-3 flex justify-between items-center w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-600">close</span>
+</button>
+<div class="flex flex-col">
+<span class="text-xl font-extrabold text-blue-900 font-headline leading-tight">D365 Cert Academy</span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-slate-500">MB-500 Developer Associate</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-secondary-container rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container text-lg">local_fire_department</span>
+<span class="font-bold text-on-secondary-container text-sm">12</span>
+</div>
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-6 py-12">
+<div class="editorial-grid">
+<!-- Sidebar Indicator / Asymmetric space -->
+<div class="hidden lg:block">
+<div class="sticky top-24 flex flex-col items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-bold text-lg">5</div>
+<div class="h-24 w-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-1/2 w-full bg-primary"></div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-lg">10</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="flex flex-col gap-8">
+<!-- Progress Header -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<h2 class="text-label text-on-surface-variant font-bold uppercase tracking-widest text-[12px]">Pregunta 5 de 10</h2>
+<span class="text-label text-primary font-bold">50% Completado</span>
+</div>
+<div class="h-4 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary w-1/2 transition-all duration-500"></div>
+</div>
+</div>
+<!-- Question Section -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm shadow-blue-900/5 border border-outline-variant/15">
+<div class="flex flex-col gap-6">
+<h1 class="font-headline font-bold text-[28px] text-on-surface leading-snug">
+                            ¿Cuál es la palabra clave para definir una clase en X++?
+                        </h1>
+<!-- Hint Box -->
+<div class="flex items-start gap-4 p-5 bg-secondary-fixed/30 rounded-2xl border border-secondary-fixed/20">
+<span class="material-symbols-outlined text-secondary text-[24px]">lightbulb</span>
+<div class="flex flex-col">
+<span class="font-bold text-secondary text-sm">Pista</span>
+<p class="text-on-secondary-fixed-variant text-sm leading-relaxed">Comienza con p</p>
+</div>
+</div>
+<!-- Answer Options Grid -->
+<div class="grid grid-cols-1 gap-4 mt-4">
+<!-- Option A -->
+<button class="group flex items-center gap-4 p-5 bg-surface-container-low hover:bg-surface-container-high transition-all duration-200 rounded-xl text-left">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest group-hover:bg-white flex items-center justify-center font-bold text-on-surface-variant transition-colors">A</div>
+<span class="font-body font-medium text-lg text-on-surface">private</span>
+</button>
+<!-- Option B -->
+<button class="group flex items-center gap-4 p-5 bg-surface-container-low hover:bg-surface-container-high transition-all duration-200 rounded-xl text-left">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest group-hover:bg-white flex items-center justify-center font-bold text-on-surface-variant transition-colors">B</div>
+<span class="font-body font-medium text-lg text-on-surface">public</span>
+</button>
+<!-- Option C (Selected State) -->
+<button class="flex items-center gap-4 p-5 bg-primary-fixed ring-2 ring-primary transition-all duration-200 rounded-xl text-left relative overflow-hidden">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg">C</div>
+<span class="font-body font-bold text-lg text-primary">class</span>
+<div class="absolute right-6 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary text-2xl">check_circle</span>
+</div>
+</button>
+<!-- Option D -->
+<button class="group flex items-center gap-4 p-5 bg-surface-container-low hover:bg-surface-container-high transition-all duration-200 rounded-xl text-left">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest group-hover:bg-white flex items-center justify-center font-bold text-on-surface-variant transition-colors">D</div>
+<span class="font-body font-medium text-lg text-on-surface">internal</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="flex justify-between items-center pt-8">
+<button class="flex items-center gap-2 px-6 py-3 text-on-surface-variant font-bold hover:bg-surface-container-low transition-colors rounded-xl active:scale-95">
+<span class="material-symbols-outlined">skip_next</span>
+                        Saltar por ahora
+                    </button>
+<button class="bg-tertiary-container text-white px-12 py-4 rounded-xl font-bold text-lg shadow-lg shadow-tertiary-container/20 hover:scale-[1.02] active:scale-[0.98] active:translate-y-0.5 transition-all">
+                        VERIFICAR
+                    </button>
+</div>
+</div>
+<!-- Side Card: Contextual Info (Editorial Layering) -->
+<div class="hidden xl:block">
+<div class="bg-white rounded-[2rem] p-6 shadow-sm border border-outline-variant/10 flex flex-col gap-6">
+<div class="relative w-full h-48 rounded-2xl overflow-hidden bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="Modern clean workspace with a laptop displaying lines of code in a bright minimalist office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB49l4dIS0aAku_0KfKMRNHnyCsAQPX_Ashxje8cKiWzGx8SzvqQ7UY3gepgCPx9S26li9LC34UL8jmOrD9-uM09AALE0bjhiZjflYviZyLnUH0QtgqkE7UuhEoWhWm3SLMmXhW_PI6ZkvKChIiPO9YjoN_N5v0ONKTmynQZu-pC_bujcixISjulxtSC_d5uNymhcVVBpCvaBd398886UXd9IN_GfmnjX8tZBOr5W6erHH1KxIZkHCi2QoryP6PRpsX9EzqvMqOGc8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
+</div>
+<div>
+<h4 class="font-headline font-extrabold text-blue-900 mb-2">Fundamentos de X++</h4>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            X++ es un lenguaje de programación orientado a objetos utilizado exclusivamente en Dynamics 365 Finance and Operations. Domina la sintaxis básica para avanzar en tu certificación.
+                        </p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary">school</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Módulo: Estructura de Clase</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-secondary">stars</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">+50 XP al completar</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Elements (The Cognitive Playground) -->
+<div class="fixed top-20 left-0 -z-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl opacity-50"></div>
+<div class="fixed bottom-0 right-0 -z-10 w-[30rem] h-[30rem] bg-tertiary/5 rounded-full blur-3xl opacity-50 translate-x-1/2 translate-y-1/2"></div>
+</body></html>

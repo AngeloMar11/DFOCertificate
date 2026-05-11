@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>D365 Cert Academy - Quiz Feedback</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#dce9ff",
+              "inverse-on-surface": "#eaf1ff",
+              "on-secondary-fixed": "#271900",
+              "surface-variant": "#d3e4fe",
+              "secondary": "#7c5800",
+              "on-primary-fixed": "#001b3e",
+              "on-tertiary-container": "#98ffa9",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#414753",
+              "on-error": "#ffffff",
+              "tertiary-container": "#007934",
+              "surface-container": "#e5eeff",
+              "surface-container-low": "#eff4ff",
+              "error-container": "#ffdad6",
+              "on-surface": "#0b1c30",
+              "primary": "#004e9f",
+              "on-background": "#0b1c30",
+              "on-secondary-fixed-variant": "#5e4200",
+              "error": "#ba1a1a",
+              "tertiary": "#005e27",
+              "secondary-container": "#fdb700",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-container": "#6a4b00",
+              "secondary-fixed-dim": "#ffbb18",
+              "surface-dim": "#cbdbf5",
+              "on-tertiary-fixed-variant": "#005321",
+              "surface-tint": "#005cba",
+              "primary-container": "#0066cc",
+              "surface-container-highest": "#d3e4fe",
+              "on-tertiary-fixed": "#002109",
+              "inverse-primary": "#aac7ff",
+              "inverse-surface": "#213145",
+              "tertiary-fixed": "#6bff8f",
+              "on-primary-container": "#dfe8ff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#00458e",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdea7",
+              "outline-variant": "#c1c6d5",
+              "background": "#f8f9ff",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e3ff",
+              "primary-fixed-dim": "#aac7ff",
+              "outline": "#727784"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .fill-icon {
+        font-variation-settings: 'FILL' 1;
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex">
+<!-- SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full p-4 h-screen w-64 hidden md:flex flex-col border-r-0 bg-slate-50 dark:bg-slate-950 transition-all duration-200 ease-in-out">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined fill-icon">school</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-300">D365 Academy</h1>
+<p class="text-xs text-slate-500">MB-500 Prep</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>Courses</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>AI Tutor</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Leaderboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<div class="mt-auto p-4 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white">
+<p class="text-sm font-bold mb-2">Upgrade to Pro</p>
+<p class="text-xs opacity-80 mb-4">Unlock advanced MB-500 mock exams and AI insights.</p>
+<button class="w-full py-2 bg-white text-primary rounded-lg font-bold text-sm hover:scale-105 transition-transform">Get Started</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 pb-32">
+<!-- TopNavBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-md flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors">close</button>
+<!-- Thick Progress Bar -->
+<div class="w-64 h-4 bg-surface-container-highest rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full w-[45%] bg-gradient-to-r from-primary to-tertiary rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Stats Cluster -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-secondary font-bold">
+<span class="material-symbols-outlined fill-icon text-secondary-container">local_fire_department</span>
+<span>12</span>
+</div>
+<div class="flex items-center gap-1.5 text-primary font-bold">
+<span class="material-symbols-outlined fill-icon text-primary">stars</span>
+<span>450 XP</span>
+</div>
+<div class="flex items-center gap-1.5 text-error font-bold">
+<!-- Hearts - One lost (gray) -->
+<span class="material-symbols-outlined fill-icon text-error">favorite</span>
+<span class="material-symbols-outlined fill-icon text-error">favorite</span>
+<span class="material-symbols-outlined text-slate-300">favorite</span>
+<span class="text-slate-400 ml-1">2</span>
+</div>
+</div>
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full border-2 border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7rIg61ECTXfKygyeFuruhEe946_qZBUIKK50c8iSXduOrpIhIG4hlguaeAl38rbz2_8XqphxJG-W9l4dRRuWwxQADPAB3_jiUVCDJex_e9zVMHndmX9atYqEI8Ap3QU-FFsdO4WYplp6rpz99mk3orngBWCYuCSEnTwORjItztSTYtcH0BnSP4V3lOBcpsttDM43NSB8B7QGtqCMEVOXYVxOCmzhk1TAeOSzqfEBYFZqFuvFjF_vIGHmvHWHb_4rhTaNIXEQaJowc"/>
+</div>
+</header>
+<!-- Quiz Area -->
+<section class="max-w-4xl mx-auto mt-16 px-6">
+<div class="mb-10">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">X++ Programming Basics</span>
+<h2 class="font-headline text-3xl font-extrabold text-on-surface leading-tight">
+                    Which keyword is used to define a new blueprint for objects in X++?
+                </h2>
+</div>
+<!-- Quiz Options Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- WRONG OPTION SELECTED -->
+<div class="group relative flex items-center justify-between p-6 rounded-2xl bg-error-container/40 ring-2 ring-error shadow-sm transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-error text-white flex items-center justify-center font-bold">A</div>
+<span class="text-lg font-medium text-on-error-container">private</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-error flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">close</span>
+</div>
+</div>
+<!-- NEUTRAL OPTION -->
+<div class="group flex items-center justify-between p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all cursor-not-allowed opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold">B</div>
+<span class="text-lg font-medium text-on-surface">interface</span>
+</div>
+</div>
+<!-- CORRECT OPTION HIGHLIGHTED -->
+<div class="group relative flex items-center justify-between p-6 rounded-2xl bg-tertiary-container text-white shadow-lg ring-4 ring-tertiary/20 animate-pulse-subtle">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-white text-tertiary-container flex items-center justify-center font-bold">C</div>
+<span class="text-lg font-bold">class</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-xl font-bold">check</span>
+</div>
+</div>
+<!-- NEUTRAL OPTION -->
+<div class="group flex items-center justify-between p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all cursor-not-allowed opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold">D</div>
+<span class="text-lg font-medium text-on-surface">void</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Feedback Bar (Incorrect State) -->
+<footer class="fixed bottom-0 left-0 md:left-64 right-0 z-[60] bg-error-container border-t-0 p-8 shadow-[0_-20px_50px_rgba(186,26,26,0.1)] flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-start gap-5 max-w-2xl">
+<div class="w-16 h-16 rounded-2xl bg-error text-white flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-4xl fill-icon">sentiment_very_dissatisfied</span>
+</div>
+<div class="space-y-1">
+<h3 class="text-2xl font-black text-on-error-container">¡Incorrecto!</h3>
+<p class="text-on-error-container/80 text-lg">
+                    La palabra clave correcta es <span class="font-bold underline">"class"</span>. En X++, 'private' es un modificador de acceso, no un definidor de tipo.
+                </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+<button class="w-full sm:w-auto px-10 py-4 bg-primary text-white font-headline font-extrabold text-lg rounded-xl shadow-xl hover:scale-105 active:scale-95 transition-all uppercase tracking-widest">
+                SIGUIENTE
+            </button>
+</div>
+</footer>
+<!-- Image for Context (Editorial feel) -->
+<div class="fixed top-1/2 -right-20 -translate-y-1/2 opacity-10 pointer-events-none hidden lg:block">
+<img alt="Background Texture" class="w-[500px] h-[500px]" data-alt="Abstract geometric composition with flowing organic shapes in blue and teal tones with soft grainy texture and depth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyJndlg6TPtCv_SoLICMK8rxg4NQpIJGb07WSvGFCvKGz1ggmH_afPSrRyBdCQb2WBst4BYCTLaY2zlFxRUa24A5xqFF-vMSxttTakoe2l7cMy4PZddImuYaC8O4T8FgF1UWoIL1zq6i2gLG7ZxsYFXw1XRNl1EJdcIhrlKxXcQuA9PVKuQhYn_cNxUMGER3szHWke8rJ_O47cKT2DuB-vNPzwXJDWTeQCJDSUW63J20xbSGi3z90QABZpoOQL-uuenAWrvEAG4Puk"/>
+</div>
+</body></html>
